@@ -11,6 +11,7 @@ Served by GitHub Pages from `main`:
 |---|---|
 | **Brandon Auman** | <https://marcusg999.github.io/abraxussite/brandon/> |
 | **Abraxas Productions** | <https://marcusg999.github.io/abraxussite/abraxas-llc/> |
+| **Nine Ether** (alt. direction for Brandon) | <https://marcusg999.github.io/abraxussite/nine-ether/> |
 
 The repository root redirects to Brandon's site. To make Abraxas the front door
 instead, change the two `./brandon/` references in the root `index.html`.
@@ -43,6 +44,16 @@ mysticism, the occult, UAP and the cosmic unexplained.
 cd brandon && ./serve.command
 ```
 
+## `nine-ether/` — "Nine Ether"
+
+A second, deliberately different direction for Brandon: a chrome orrery on
+vaporwave pastel, nine works set turning on their own orbits. Kept alongside
+rather than replacing the Abduction Log so the two can be compared live.
+
+```bash
+cd nine-ether && ./serve.command
+```
+
 ---
 
-Both are zero-build — plain HTML, CSS and ES modules, servable from any static host.
+All three are zero-build — plain HTML, CSS and ES modules, servable from any static host.
