@@ -3,6 +3,22 @@
 Two distinct sites live in this repository. They are deliberately *not* the same
 design — one belongs to the company, one belongs to the man.
 
+## Live
+
+Served by GitHub Pages from `main`:
+
+| | |
+|---|---|
+| **Brandon Auman** | <https://marcusg999.github.io/abraxussite/brandon/> |
+| **Abraxas Productions** | <https://marcusg999.github.io/abraxussite/abraxas-llc/> |
+
+The repository root redirects to Brandon's site. To make Abraxas the front door
+instead, change the two `./brandon/` references in the root `index.html`.
+
+`.nojekyll` is present so Pages publishes the tree verbatim rather than running
+it through Jekyll — without it the root URL serves this README in a stock theme,
+and Jekyll silently drops any path beginning with an underscore.
+
 ## `abraxas-llc/` — "The Grimoire"
 
 **Earmarked for Abraxas Productions, Inc.** The company site.
