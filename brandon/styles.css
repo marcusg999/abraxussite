@@ -442,3 +442,60 @@ body.splicing main{animation:jolt .62s steps(6) 1}
   [data-rise],[data-flick]{opacity:1!important;transform:none!important;filter:none!important}
   .gap{min-height:60svh}
 }
+
+/* ── JOURNAL ────────────────────────────────────────────── */
+.mats a.jlink{text-decoration:none;color:inherit;display:block;transition:color .3s ease}
+.mats a.jlink:hover b{color:var(--rust)}
+.jmore{color:var(--rust);text-decoration:none;border-bottom:1px solid rgba(168,57,28,.35);padding-bottom:.15rem}
+.jmore:hover{color:var(--ink)}
+
+/* standalone journal + post pages sit on paper, no WebGL behind them */
+body.page{background:var(--paper)}
+body.page .band--paper{box-shadow:none}
+.pagenav{
+  position:sticky;top:0;z-index:30;display:flex;gap:1.4rem;align-items:baseline;
+  padding:1.1rem clamp(1.4rem,5vw,7rem);
+  background:rgba(231,218,192,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(60,42,20,.18);
+  font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;font-weight:700;
+}
+.pagenav a{color:var(--rust);text-decoration:none}
+.pagenav a:hover{color:var(--ink)}
+.pagenav b{color:var(--ink-soft);font-weight:600;margin-left:auto}
+
+.postlist{list-style:none;max-width:52rem}
+.postlist li{border-bottom:1px solid rgba(60,42,20,.18)}
+.postlist a{display:block;padding:1.6rem 0;text-decoration:none;color:inherit}
+.postlist time{
+  display:block;font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--rust);font-weight:700;margin-bottom:.5rem;
+}
+.postlist h3{
+  font-family:'Bodoni';font-weight:400;font-variation-settings:'opsz' 60,'wght' 500;
+  font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.12;color:var(--ink);letter-spacing:-.018em;
+}
+.postlist p{margin-top:.6rem;color:var(--ink-mid);line-height:1.7;max-width:52ch}
+.postlist a:hover h3{color:var(--rust)}
+
+.prose{max-width:38rem;font-size:1.06rem;line-height:1.78;color:var(--ink-mid)}
+.prose p{margin-bottom:1.3rem}
+.prose h2,.prose h3{
+  font-family:'Bodoni';font-weight:400;font-variation-settings:'opsz' 60,'wght' 500;
+  color:var(--ink);margin:2.2rem 0 .9rem;line-height:1.16;
+}
+.prose h2{font-size:1.7rem}.prose h3{font-size:1.35rem}
+.prose em{font-style:italic;color:var(--ink)}
+.prose strong{color:var(--ink);font-weight:700}
+.prose a{color:var(--rust)}
+.prose blockquote{
+  margin:1.8rem 0;padding-left:1.3rem;border-left:2px solid var(--rust);
+  font-family:'Bodoni';font-style:italic;font-size:1.2rem;color:var(--ink);
+}
+.prose ul,.prose ol{margin:0 0 1.3rem 1.3rem}
+.prose li{margin-bottom:.5rem}
+.prose hr{border:0;border-top:1px solid rgba(60,42,20,.22);margin:2.4rem 0}
+.prose code{background:rgba(60,42,20,.09);padding:.12em .4em;border-radius:2px;font-size:.9em}
+.posthead time{
+  display:block;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--rust);font-weight:700;margin-bottom:1rem;
+}

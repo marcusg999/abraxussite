@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal — Brandon Auman</title>
+<meta name="theme-color" content="#E7DAC0">
+<link rel="icon" href="assets/icon.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/bodoni-var.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/sourcesans-var.woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="page">
+<nav class="pagenav">
+  <a href="./">← The log</a>
+  <a href="journal.html">Journal</a>
+  <b>Brandon Auman</b>
+</nav>
+<main>
+  <section class="band band--paper">
+    <div class="sheet">
+      <div class="posthead">
+        <time id="pDate"></time>
+        <h1 class="head" id="pTitle">…</h1>
+      </div>
+      <article class="prose" id="pBody"></article>
+    </div>
+  </section>
+</main>
+<script type="module">
+  import { esc, markdown, longDate, loadContent } from './lib/md.js';
+  const slug = new URLSearchParams(location.search).get('slug') || '';
+  const { posts = [] } = await loadContent('posts');
+  const post = posts.find(p => p.slug === slug);
+  if (!post){
+    document.getElementById('pTitle').textContent = 'No such transmission';
+    document.getElementById('pBody').innerHTML =
+      '<p>That entry is not in the record. <a href="journal.html">Back to the journal</a>.</p>';
+  } else {
+    document.title = `${post.title} — Brandon Auman`;
+    document.getElementById('pDate').textContent = longDate(post.date);
+    document.getElementById('pDate').setAttribute('datetime', post.date);
+    document.getElementById('pTitle').textContent = post.title;
+    document.getElementById('pBody').innerHTML = markdown(post.body || '');
+  }
+</script>
+</body>
+</html>

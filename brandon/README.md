@@ -71,3 +71,41 @@ vendor/         three.js, lenis
   the dates, roles and episode counts are real. No photographs of any real
   person are used or synthesized, and no third-party characters appear in the
   artwork.
+
+## Editing the site
+
+All copy lives in `content/*.json`. Nothing is hardcoded in the markup.
+
+| File | What it holds |
+|---|---|
+| `content/site.json` | Every word outside the log entries — cover, incident, gap, printed record, awards, journal headings |
+| `content/entries.json` | The nine log entries and the missing-time marker |
+| `content/links.json` | The Abraxas list at the foot of the page |
+| `content/posts.json` | Journal posts (markdown bodies) |
+
+### The editor
+
+Open **`/brandon/admin/`** and sign in with a GitHub fine-grained personal
+access token scoped to this repository with **Contents: Read and write**. The
+token is stored only in that browser and is sent only to `api.github.com`.
+
+Saving commits the JSON straight to `main`; GitHub Pages republishes in about a
+minute. There is no database and no backend — the repository *is* the database.
+
+The editor covers site copy, log entries, the Abraxas links (add a Substack
+here), and the journal, with a live markdown preview for posts.
+
+If the token ever leaks, revoke it on GitHub and generate a new one — that is
+the whole of the incident response, because the token is the only credential.
+
+### The journal
+
+- `journal.html` — index of all posts
+- `post.html?slug=…` — a single post
+- The four most recent posts also surface on the main page.
+
+## Not yet built
+
+`docs/GATED-MEDIA-PLAN.md` — password-gated video and pitch decks. Deliberately
+unbuilt: a real gate cannot be implemented on static hosting, and a fake one
+would be worse than none. The document records the decision and the build order.
