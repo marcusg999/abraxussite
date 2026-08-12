@@ -1,5 +1,6 @@
 /* ════════════════════════════════════════════════════════════
    THE ABDUCTION LOG — app
+   · every word rendered from content/*.json (editable at /admin/)
    · real Three.js: the Object, a volumetric cone, genuine lighting
    · a living particle field drawn upward into the beam
    · pinned scroll choreography + the missing-time splice
@@ -7,122 +8,157 @@
 
 import * as THREE from './vendor/three.module.js';
 import './vendor/lenis.js';
+import { esc, inline, markdown, loadContent } from './lib/md.js';
 
-/* ── THE REGISTER ─────────────────────────────────────────── */
-const ENTRIES = [
-  { no:'01', years:'2004 — 2007', site:'The drafting table', title:'First Contact',
-    plate:'desk', cap:'Working notes, recovered.',
-    note:'Three years and better than sixty episodes of network animation. The apprenticeship, served in full.',
-    works:[
-      {t:'Super Robot Monkey Team Hyperforce Go!', r:'Writer', c:'52 episodes'},
-      {t:'Tak and the Power of Juju', r:'Writer', c:'Nickelodeon'},
-      {t:'Skunk Fu!', r:'Writer', c:'Cartoon Network'},
-      {t:'Cartoon Monsoon', r:'Writer', c:'2004'}
-    ]},
-  { no:'02', years:'2010 — 2011', site:'Treeline, after dark', title:'Descent',
-    plate:'treeline', cap:'Perimeter, 02:40.',
-    note:'Two video-game canons and one circle of Hell, adapted inside eighteen months. The years the animation grew teeth.',
-    works:[
-      {t:'Dante’s Inferno: An Animated Epic', r:'Writer', c:'2010'},
-      {t:'Dead Space: Aftermath', r:'Writer', c:'2011'},
-      {t:'G.I. Joe: Renegades', r:'Writer', c:'Hasbro Studios'},
-      {t:'DC Super Friends: The Joker’s Playhouse', r:'Writer', c:'2010'}
-    ]},
-  { no:'03', years:'2010 — 2014', site:'The clearing', title:'The Pantheon',
-    plate:'clearing', cap:'Canopy breach, source unseen.',
-    note:'Five years inside Marvel Animation, writing gods, monsters and men in powered armour. The house style never really left the writing.',
-    works:[
-      {t:'The Avengers: Earth’s Mightiest Heroes', r:'Writer', c:'5 episodes'},
-      {t:'Marvel’s Hulk and the Agents of S.M.A.S.H.', r:'Writer', c:'2 episodes'},
-      {t:'Ultimate Spider-Man', r:'Writer', c:'Disney XD'},
-      {t:'Iron Man: Rise of Technovore', r:'Story', c:'2013'},
-      {t:'Iron Man & Hulk: Heroes United', r:'Writer', c:'2013'}
-    ]},
-  { no:'04', years:'2012 — 2016', site:'County road', title:'Subterranean',
-    plate:'road', cap:'Last frame before the gap.',
-    note:'Twenty-nine episodes of the Nickelodeon Turtles — and the first time the Television Academy came calling.',
-    works:[
-      {t:'Teenage Mutant Ninja Turtles', r:'Writer', c:'29 episodes'},
-      {t:'“The Manhattan Project”', r:'Emmy nominee, 2014', c:'Animated Program'},
-      {t:'Half-Shell Heroes: Blast to the Past', r:'Writer', c:'2015'},
-      {t:'Turtles Take Time (and Space)', r:'Writer · Exec. Producer', c:'2016'}
-    ]},
-  { gap:true },
-  { no:'05', years:'2018 — 2020', site:'Open country', title:'The Outer Rim',
-    plate:'farmhouse', cap:'First frame after the gap.',
-    note:'Head writer and executive producer at Lucasfilm Animation. Thirty-eight episodes, and two consecutive Emmy nominations.',
-    works:[
-      {t:'Star Wars Resistance', r:'Head Writer · Exec. Producer', c:'38 episodes'},
-      {t:'“The Recruit” · “Signal from Sector Six”', r:'Written by', c:'Season One'},
-      {t:'“Station Theta Black” · “No Escape” I & II', r:'Written by', c:'Season One'},
-      {t:'Outstanding Children’s Program', r:'Emmy nominee', c:'2019 & 2020'}
-    ]},
-  { no:'06', years:'2021', site:'Standing water', title:'Replicant',
-    plate:'car', cap:'Vehicle recovered. Occupant not.',
-    note:'Teleplay for the series set between Ridley Scott’s film and its sequel. A noir where the detective is the hunted thing. Written wet.',
-    works:[
-      {t:'Blade Runner: Black Lotus', r:'Teleplay', c:'3 episodes'},
-      {t:'Alcon Entertainment · Sola Digital Arts', r:'Production', c:'2021'}
-    ]},
-  { no:'07', years:'2022 — present', site:'Ground trace', title:'The Oath',
-    plate:'ring', cap:'Impression, 18m diameter.',
-    note:'Showrunner and head writer of Critical Role’s The Legend of Vox Machina for Prime Video — a live tabletop campaign rebuilt as serialized animation. The original two-episode pilot was thrown out entirely.',
-    works:[
-      {t:'The Legend of Vox Machina', r:'Showrunner · Head Writer', c:'Prime Video'},
-      {t:'Executive Producer', r:'Series', c:'36 episodes'},
-      {t:'Written by', r:'Brandon Auman', c:'7 episodes'},
-      {t:'Saturn Award', r:'Winner', c:'Best Animated Series'}
-    ]},
-  { no:'08', years:'2024 — 2026', site:'The house, 03:00', title:'Night Terror',
-    plate:'beam', cap:'Column, source above frame.',
-    note:'A seven-minute short made under his own banner, expanded into a feature he wrote and directed himself. A grieving painter, a husband in a coma, and a daughter who is not coming back.',
-    works:[
-      {t:'Sleepwalker', r:'Writer · Director', c:'Feature, 2026'},
-      {t:'Hayden Panettiere · Beverly D’Angelo · Mischa Barton', r:'Starring', c:'Justin Chatwin'},
-      {t:'Verdi Productions · Appian Way', r:'Produced by', c:'Brainstorm Media'},
-      {t:'Sleepwalker', r:'Writer · Exec. Producer', c:'Short, 2024'},
-      {t:'Secret Gospel', r:'Writer · Exec. Producer', c:'2024'}
-    ]},
-  { no:'09', years:'Ongoing', site:'Daybreak', title:'The Atelier',
-    plate:'dawn', cap:'Sequence ends. Witness continues.',
-    note:'Away from all of it: an illustrator and a painter, a collector of old books, older toys, and other people’s artwork. Abraxas is the name on the door.',
-    works:[
-      {t:'Abraxas Productions, Inc.', r:'Owner', c:'Development · Production'},
-      {t:'Abraxas Films', r:'Banner', c:'Sleepwalker (short)'},
-      {t:'Creatures & Corridors', r:'Creator', c:'Original graphic novel'},
-      {t:'Illustration & painting', r:'Practice', c:'Ongoing'}
-    ]}
-];
+/* ── RENDER THE RECORD ────────────────────────────────────── */
+const app = document.getElementById('app');
 
-/* ── BUILD THE LOG ────────────────────────────────────────── */
-document.getElementById('entries').innerHTML = ENTRIES.map(e => e.gap ? `
+function coverHTML(c, hud){
+  return `
+  <section class="band band--night cover">
+    <p class="kicker">${inline(c.kicker)}</p>
+    <h1 class="cover__title">
+      <span data-flick>${esc(c.firstName)}</span>
+      <span data-flick class="cover__title--lo">${esc(c.lastName)}</span>
+    </h1>
+    <p class="cover__sub">${c.roles.split('·').map(r => esc(r.trim())).join(' <i>·</i> ')}</p>
+    <div class="cover__meta">
+      ${c.meta.map(m => `<div><b>${esc(m.label)}</b><span class="${m.lit ? 'live' : ''}">${esc(m.value)}</span></div>`).join('')}
+    </div>
+    <p class="cover__scroll" aria-hidden="true"><span>${esc(c.scrollCue)}</span></p>
+  </section>`;
+}
+
+function incidentHTML(i){
+  return `
+  <section class="band band--paper">
+    <div class="sheet">
+      <p class="rule-label" data-rise>${esc(i.label)}</p>
+      <h2 class="head" data-flick>${inline(i.headline)}</h2>
+      <div class="cols" data-rise>
+        ${i.paragraphs.map((p, n) => {
+          const t = inline(p);
+          // drop-cap the first letter of the opening paragraph, but only when
+          // it actually starts with text — never reach inside a tag for it
+          return (n === 0 && !t.startsWith('<'))
+            ? `<p>${t.replace(/^(.)/, '<span class="dropcap">$1</span>')}</p>`
+            : `<p>${t}</p>`;
+        }).join('')}
+      </div>
+      ${i.pullQuote ? `<blockquote class="pull" data-rise>
+        <p>“${inline(i.pullQuote)}”</p>
+        <cite>${inline(i.pullCite || '')}</cite>
+      </blockquote>` : ''}
+    </div>
+  </section>`;
+}
+
+function entryHTML(e, gap){
+  if (e.gap) return `
   <section class="band band--night gap" id="gapZone">
     <span id="spliceMark" aria-hidden="true"></span>
     <div class="gap__bar" aria-hidden="true"></div>
-    <p class="gap__big" data-flick>Missing time</p>
-    <p class="gap__count" data-rise>00:90:00</p>
-    <p class="gap__sub" data-rise>Between entry four and entry five the record is discontinuous. No footage was recovered.</p>
+    <p class="gap__big" data-flick>${esc(gap.title)}</p>
+    <p class="gap__count" data-rise>${esc(gap.count)}</p>
+    <p class="gap__sub" data-rise>${inline(gap.body)}</p>
     <div class="gap__bar" aria-hidden="true"></div>
-  </section>` : `
+  </section>`;
+  return `
   <section class="band band--night entry">
     <div class="entry__grid">
       <div class="entry__body">
-        <div class="entry__no" data-flick>${e.no}</div>
-        <div class="entry__stamp" data-rise>
-          <b>${e.years}</b><span>${e.site}</span>
-        </div>
-        <h2 class="entry__title" data-flick>${e.title}</h2>
-        <p class="entry__note" data-rise>${e.note}</p>
+        <div class="entry__no" data-flick>${esc(e.no)}</div>
+        <div class="entry__stamp" data-rise><b>${esc(e.years)}</b><span>${esc(e.site)}</span></div>
+        <h2 class="entry__title" data-flick>${esc(e.title)}</h2>
+        <p class="entry__note" data-rise>${inline(e.note)}</p>
         <ul class="entry__list" data-rise>
-          ${e.works.map(w => `<li><div><b>${w.t}</b><i>${w.r}</i></div><em>${w.c}</em></li>`).join('')}
+          ${e.works.map(w => `<li><div><b>${inline(w.t)}</b><i>${esc(w.r)}</i></div><em>${esc(w.c)}</em></li>`).join('')}
         </ul>
       </div>
       <figure class="entry__plate" data-rise>
-        <img src="assets/plates/${e.plate}.webp" alt="" loading="lazy" decoding="async" width="1500" height="844">
-        <figcaption><span>Plate ${e.no}</span><b>${e.cap}</b></figcaption>
+        <img src="assets/plates/${encodeURIComponent(e.plate)}.webp" alt="" loading="lazy" decoding="async" width="1500" height="844">
+        <figcaption><span>Plate ${esc(e.no)}</span><b>${esc(e.cap)}</b></figcaption>
       </figure>
     </div>
-  </section>`).join('');
+  </section>`;
+}
+
+function journalHTML(j, posts){
+  if (!posts.length) return '';
+  return `
+  <section class="band band--paper">
+    <div class="sheet">
+      <p class="rule-label" data-rise>${esc(j.label)}</p>
+      <h2 class="head" data-flick>${esc(j.headline)}</h2>
+      <ul class="mats" data-rise>
+        ${posts.slice(0, 4).map(p => `<li><a class="jlink" href="post.html?slug=${encodeURIComponent(p.slug)}">
+          <b>${esc(p.title)}</b><span>${esc(p.date)} — ${esc(p.excerpt || '')}</span></a></li>`).join('')}
+      </ul>
+      <p class="foot" data-rise><a class="jmore" href="journal.html">All transmissions →</a></p>
+    </div>
+  </section>`;
+}
+
+function printedHTML(p){
+  return `
+  <section class="band band--paper">
+    <div class="sheet">
+      <p class="rule-label" data-rise>${esc(p.label)}</p>
+      <h2 class="head" data-flick>${esc(p.headline)}</h2>
+      <ul class="mats" data-rise>
+        ${p.items.map(i => `<li><b>${inline(i.title)}</b><span>${inline(i.note)}</span></li>`).join('')}
+      </ul>
+      <p class="foot" data-rise>${inline(p.footnote)}</p>
+    </div>
+  </section>`;
+}
+
+function awardsHTML(a){
+  return `
+  <section class="band band--night">
+    <div class="sheet">
+      <p class="rule-label rule-label--lit" data-rise>${esc(a.label)}</p>
+      <h2 class="head head--lit" data-flick>${esc(a.headline)}</h2>
+      <ol class="awards" data-rise>
+        ${a.items.map(i => `<li><b>${esc(i.kind)}</b><i>${esc(i.value)}</i><span>${inline(i.note)}</span></li>`).join('')}
+      </ol>
+    </div>
+  </section>`;
+}
+
+function colophonHTML(l){
+  return `
+  <section class="band band--night closing">
+    <div class="sheet">
+      <p class="rule-label rule-label--lit" data-rise>End of record</p>
+      <h2 class="closing__mark" data-flick>${esc(l.heading)}</h2>
+      <p class="closing__sub" data-rise>${esc(l.subheading)}</p>
+      <p class="closing__body" data-rise>${inline(l.blurb)}</p>
+      <ul class="links" data-rise>
+        ${l.items.map((x, n) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">
+          <span>${String(n + 1).padStart(2, '0')}</span>${esc(x.label)}<em>${esc(x.note || '')}</em></a></li>`).join('')}
+      </ul>
+      <p class="closing__end" aria-hidden="true">${esc(l.endnote)}</p>
+    </div>
+  </section>`;
+}
+
+const [SITE, ENTRIES, LINKS, JOURNAL] = await Promise.all([
+  loadContent('site'), loadContent('entries'), loadContent('links'), loadContent('posts')
+]);
+
+document.title = SITE.meta.title;
+document.querySelector('meta[name=description]')?.setAttribute('content', SITE.meta.description);
+document.getElementById('hudCoord').textContent = SITE.hud.coords;
+
+app.innerHTML =
+  coverHTML(SITE.cover, SITE.hud) +
+  incidentHTML(SITE.incident) +
+  ENTRIES.map(e => entryHTML(e, SITE.gap)).join('') +
+  journalHTML(SITE.journal, JOURNAL.posts || []) +
+  printedHTML(SITE.printed) +
+  awardsHTML(SITE.awards) +
+  colophonHTML(LINKS);
 
 /* ── SMOOTH SCROLL ────────────────────────────────────────── */
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;

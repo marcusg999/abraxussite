@@ -1,0 +1,109 @@
+{
+  "meta": {
+    "title": "Brandon Auman — The Abduction Log",
+    "description": "Brandon Auman. Saturn Award–winning, Emmy-nominated writer, showrunner and executive producer. Showrunner of The Legend of Vox Machina. Writer/director of Sleepwalker. Owner, Abraxas Productions, Inc."
+  },
+  "cover": {
+    "kicker": "Field record · Abraxas Productions, Inc.",
+    "firstName": "Brandon",
+    "lastName": "Auman",
+    "roles": "Writer · Showrunner · Executive Producer",
+    "meta": [
+      {
+        "label": "Case",
+        "value": "BA-1737422"
+      },
+      {
+        "label": "Duration",
+        "value": "2004 — present"
+      },
+      {
+        "label": "Status",
+        "value": "Open",
+        "lit": true
+      }
+    ],
+    "scrollCue": "Begin the log"
+  },
+  "hud": {
+    "coords": "41.4925° N · 99.9018° W"
+  },
+  "incident": {
+    "label": "The incident",
+    "headline": "Something came down over two decades of television, and it has been writing ever since.",
+    "paragraphs": [
+      "First reported in 2004, at a drafting table, in the small hours. What began as fifty-two episodes of Saturday-morning animation has since been logged at *Marvel*, at *Lucasfilm*, in the rain of a Blade Runner sequel, and most recently in a farmhouse bedroom at three in the morning where it wrote and directed its first feature.",
+      "The record below is complete as far as it goes. Nine entries, in the order they were filed. Between entry four and entry five there is a gap in the tape that has never been satisfactorily explained.",
+      "The witness is, away from all of this, an illustrator and a painter — a collector of old books, older toys, and other people's artwork. He operates under the name **Abraxas Productions, Inc.**"
+    ],
+    "pullQuote": "Figuring out what's gonna stay and what's gonna go — that was the hardest part of the show.",
+    "pullCite": "On adapting The Legend of Vox Machina"
+  },
+  "gap": {
+    "title": "Missing time",
+    "count": "00:90:00",
+    "body": "Between entry four and entry five the record is discontinuous. No footage was recovered."
+  },
+  "printed": {
+    "label": "Recovered materials",
+    "headline": "The printed record",
+    "footnote": "Twelve distinct works. Published in part by Simon & Schuster.",
+    "items": [
+      {
+        "title": "Creatures & Corridors",
+        "note": "Original graphic novel · with Andrea Mutti · premiere editions by Bill Sienkiewicz & Gene Ha"
+      },
+      {
+        "title": "Teenage Mutant Ninja Turtles Animated",
+        "note": "Vols. 4–5 · Mutagen Mayhem · Choosing Sides · IDW"
+      },
+      {
+        "title": "Ant-Man",
+        "note": "Marvel · 2015"
+      },
+      {
+        "title": "The Crimson Dynamo Returns!",
+        "note": "Marvel: Iron Man · 2009"
+      },
+      {
+        "title": "Meet Captain America",
+        "note": "The Avengers: Earth's Mightiest Heroes #2 · 2011"
+      },
+      {
+        "title": "The Avengers: Hulk Versus The World",
+        "note": "Marvel"
+      }
+    ]
+  },
+  "awards": {
+    "label": "Corroboration",
+    "headline": "Independently verified",
+    "items": [
+      {
+        "kind": "Saturn Award",
+        "value": "Winner",
+        "note": "The Legend of Vox Machina"
+      },
+      {
+        "kind": "Emmy nomination",
+        "value": "2020",
+        "note": "Outstanding Children's Program — Star Wars Resistance, as Executive Producer"
+      },
+      {
+        "kind": "Emmy nomination",
+        "value": "2019",
+        "note": "Outstanding Children's Program — Star Wars Resistance, as Executive Producer"
+      },
+      {
+        "kind": "Emmy nomination",
+        "value": "2014",
+        "note": "Outstanding Animated Program — Teenage Mutant Ninja Turtles, “The Manhattan Project”"
+      }
+    ]
+  },
+  "journal": {
+    "label": "Transmissions",
+    "headline": "The Journal",
+    "blurb": "Notes from the desk, filed as they come."
+  }
+}
