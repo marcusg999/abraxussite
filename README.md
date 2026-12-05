@@ -29,9 +29,8 @@ and Jekyll silently drops any path beginning with an underscore.
 
 The company as an illuminated codex: a fixed, lamp-lit reading table on the left
 carrying a real 3D Abraxas seal, a vellum leaf that turns on the right. The book
-opens on Abraxas and its mission. Its chapters are the slate (the Untitled Series,
-*Sleepwalker*, *Secret Gospel*) and the house itself, and each chapter has a tipped-in
-plate with a trailer player. Every word is editable at
+opens on Abraxas and its mission. Its chapters are the slate (the Untitled Series)
+and the house itself, and each chapter has a tipped-in plate with a trailer player. Every word is editable at
 [`abraxas-llc/admin/`](https://marcusg999.github.io/abraxussite/abraxas-llc/admin/)
 with an email and password.
 

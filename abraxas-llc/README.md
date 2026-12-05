@@ -61,6 +61,18 @@ The token is encrypted in `admin/vault.json` (PBKDF2-SHA256 600k → AES-256-GCM
 and emails are stored only as hashes. More logins can be added under **Logins**.
 This vault is separate from every other site's.
 
+**Forgotten password.** There's no email server, so a reset works one of three ways:
+
+1. **Recovery code.** Each login gets a one-time code like
+   `K7Q2M-9XAD4-…`, shown once when the login is made. On the sign-in page, choose
+   *Forgot your password?* and enter email + code + new password. The code is used
+   up and a new one is shown. You can make a fresh code any time under
+   **Logins → My recovery code**.
+2. **Another login.** Anyone signed in can use **Logins → Reset password** to
+   set a temporary password for someone else.
+3. **A new GitHub token.** This is the last resort, under *No recovery code?*. A fresh
+   token starts the logins over, and every other login has to be added again.
+
 ## Structure
 
 ```

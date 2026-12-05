@@ -9,60 +9,43 @@
       "sub": "Plate I · In production",
       "meta": "A new series from Abraxas Productions, with Brandon Auman as showrunner, writer and executive producer. Details to be announced.",
       "works": [
-        { "t": "Untitled Series", "r": "Showrunner · Writer · Executive Producer", "c": "Series" }
+        {
+          "t": "Untitled Series",
+          "r": "Showrunner · Writer · Executive Producer",
+          "c": "Series"
+        }
       ],
       "note": "More when the seal is broken.",
       "gloss": "The first chapter is still being written. Its name is kept back for now.",
       "plate": "assets/frames/series.webp",
-      "trailer": { "src": "", "poster": "assets/frames/series.webp", "comingSoon": "Trailer coming soon" }
-    },
-    {
-      "published": true,
-      "title": "Sleepwalker",
-      "years": "2026",
-      "caption": "Three in the morning. The door is open.",
-      "sub": "Plate II · Sleepwalker",
-      "meta": "A feature Brandon Auman wrote and directed, grown out of a seven-minute short made under his own banner. An accomplished artist grapples with grief after her daughter dies in a car accident that leaves her abusive husband in a coma.",
-      "works": [
-        { "t": "Sleepwalker", "r": "Writer · Director", "c": "Feature, 2026" },
-        { "t": "Hayden Panettiere · Beverly D’Angelo · Justin Chatwin · Mischa Barton", "r": "Starring", "c": "" },
-        { "t": "Verdi Productions · Appian Way", "r": "Produced by", "c": "Brainstorm Media" }
-      ],
-      "note": "Released 9 January 2026.",
-      "gloss": "Short first, under his own banner. Then the feature — written and directed.",
-      "plate": "assets/frames/sleepwalker.webp",
-      "trailer": { "src": "", "poster": "assets/frames/sleepwalker.webp", "comingSoon": "Trailer coming soon" }
-    },
-    {
-      "published": true,
-      "title": "Secret Gospel",
-      "years": "2024",
-      "caption": "A reliquary under a single shaft of light.",
-      "sub": "Plate III · Secret Gospel",
-      "meta": "Written and executive produced by Brandon Auman.",
-      "works": [
-        { "t": "Secret Gospel", "r": "Writer · Executive Producer", "c": "2024" }
-      ],
-      "note": "",
-      "gloss": "Some books were never meant to be found.",
-      "plate": "assets/frames/secret-gospel.webp",
-      "trailer": { "src": "", "poster": "assets/frames/secret-gospel.webp", "comingSoon": "Trailer coming soon" }
+      "trailer": {
+        "src": "",
+        "poster": "assets/frames/series.webp",
+        "comingSoon": "Trailer coming soon"
+      }
     },
     {
       "published": true,
       "title": "The House of Abraxas",
       "years": "The standing work",
       "caption": "Canvases, oil, and other people’s ghosts.",
-      "sub": "Plate IV · The House",
+      "sub": "Plate II · The House",
       "meta": "Abraxas Productions, Inc. is home to Brandon Auman’s feature and series work, from development through production.",
       "works": [
-        { "t": "Abraxas Productions, Inc.", "r": "Owner", "c": "Development · Production" },
-        { "t": "Abraxas Films", "r": "Banner", "c": "Sleepwalker (short)" }
+        {
+          "t": "Abraxas Productions, Inc.",
+          "r": "Owner",
+          "c": "Development · Production"
+        }
       ],
       "note": "The name is old. To the Gnostics, Abrasax held all 365 heavens in one name — light and dark in a single body. It is the seal on the cover of this book.",
       "gloss": "Abraxas: the seal on the cover, and the thing behind every chapter.",
       "plate": "assets/frames/abraxas.webp",
-      "trailer": { "src": "", "poster": "", "comingSoon": "" }
+      "trailer": {
+        "src": "",
+        "poster": "",
+        "comingSoon": ""
+      }
     }
   ]
 }
