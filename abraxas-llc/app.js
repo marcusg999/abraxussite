@@ -7,166 +7,114 @@
 
 import * as THREE from './vendor/three.module.js';
 import './vendor/lenis.js';
+import { esc, inline, loadContent } from './lib/md.js';
+import { openTrailer, trailerControl } from './lib/trailer.js';
 
-/* ── THE REGISTER ─────────────────────────────────────────── */
-const CHAPTERS = [
-  {
-    n:'I', roman:'I', slug:'01-scriptorium', gloss:'Fifty-two episodes of one series before the age of thirty. The rest is built on this.',
-    title:'The Scriptorium', years:'2004 — 2007',
-    caption:'The animation desk, after midnight.',
-    sub:'Plate I · Scriptorium',
-    meta:'Three years at the drafting table, learning the shape of an act break fifty-two episodes at a time.',
-    works:[
-      {t:'Super Robot Monkey Team Hyperforce Go!', r:'Writer', c:'52 episodes'},
-      {t:'Tak and the Power of Juju', r:'Writer', c:'Nickelodeon'},
-      {t:'Skunk Fu!', r:'Writer', c:'Cartoon Network'},
-      {t:'Cartoon Monsoon', r:'Writer', c:'2004'}
-    ],
-    note:'Everything after this chapter is built on the muscle memory of these.'
-  },
-  {
-    n:'II', roman:'II', slug:'02-automata', gloss:'Two video-game canons and one circle of Hell, inside eighteen months.',
-    title:'The Automata', years:'2010 — 2011',
-    caption:'Tin soldiers on a shelf, backlit.',
-    sub:'Plate II · Automata',
-    meta:'Direct-to-video features and a run of hard-edged adaptations — the years the animation grew teeth.',
-    works:[
-      {t:'Dante’s Inferno: An Animated Epic', r:'Writer', c:'2010'},
-      {t:'Dead Space: Aftermath', r:'Writer', c:'2011'},
-      {t:'G.I. Joe: Renegades', r:'Writer', c:'Hasbro Studios'},
-      {t:'DC Super Friends: The Joker’s Playhouse', r:'Writer', c:'2010'}
-    ],
-    note:'Two video-game canons and one circle of Hell, adapted inside eighteen months.'
-  },
-  {
-    n:'III', roman:'III', slug:'04-pantheon', gloss:'Five years in the Marvel room. Velocity, banter, consequence.',
-    title:'The Pantheon', years:'2010 — 2014',
-    caption:'A storm over the skyline.',
-    sub:'Plate III · Pantheon',
-    meta:'Five years inside Marvel Animation, writing gods, monsters and men in powered armour.',
-    works:[
-      {t:'The Avengers: Earth’s Mightiest Heroes', r:'Writer', c:'5 episodes'},
-      {t:'Marvel’s Hulk and the Agents of S.M.A.S.H.', r:'Writer', c:'2 episodes'},
-      {t:'Ultimate Spider-Man', r:'Writer', c:'Disney XD'},
-      {t:'Iron Man: Rise of Technovore', r:'Story', c:'2013'},
-      {t:'Iron Man & Hulk: Heroes United', r:'Writer', c:'2013'}
-    ],
-    note:'The house style of the Marvel room — velocity, banter, consequence — never really left the writing.'
-  },
-  {
-    n:'IV', roman:'IV', slug:'03-sewer-kings', gloss:'The Academy calls for the first time. Outstanding Animated Program, 2014.',
-    title:'The Sewer Kings', years:'2012 — 2016',
-    caption:'Steam off a wet Manhattan alley.',
-    sub:'Plate IV · Sewer Kings',
-    meta:'Twenty-nine episodes of the Nickelodeon Turtles, and the first Emmy nomination with his name on it.',
-    works:[
-      {t:'Teenage Mutant Ninja Turtles', r:'Writer', c:'29 episodes'},
-      {t:'“The Manhattan Project”', r:'Emmy nominee, 2014', c:'Animated Program'},
-      {t:'Half-Shell Heroes: Blast to the Past', r:'Writer', c:'2015'},
-      {t:'Turtles Take Time (and Space)', r:'Writer · Exec. Producer', c:'2016'}
-    ],
-    note:'Nominated for Outstanding Animated Program — the first time the Academy came calling.'
-  },
-  {
-    n:'V', roman:'V', slug:'05-outer-rim', gloss:'Head of the room at Lucasfilm. Nominated two years running.',
-    title:'The Outer Rim', years:'2018 — 2020',
-    caption:'A hangar bay at golden hour.',
-    sub:'Plate V · Outer Rim',
-    meta:'Head writer and executive producer at Lucasfilm Animation. Thirty-eight episodes. Two consecutive Emmy nominations.',
-    works:[
-      {t:'Star Wars Resistance', r:'Head Writer · Exec. Producer', c:'38 episodes'},
-      {t:'“The Recruit” · “Signal from Sector Six”', r:'Written by', c:'Season One'},
-      {t:'“Station Theta Black” · “No Escape” I & II', r:'Written by', c:'Season One'},
-      {t:'Outstanding Children’s Program', r:'Emmy nominee', c:'2019 & 2020'}
-    ],
-    note:'Two years running the room on a galaxy far, far away — and two years running at the Academy.'
-  },
-  {
-    n:'VI', roman:'VI', slug:'06-replicant-rain', gloss:'Written wet. A noir where the detective is the hunted thing.',
-    title:'The Replicant Rain', years:'2021',
-    caption:'Neon in standing water. It never stops.',
-    sub:'Plate VI · Replicant Rain',
-    meta:'Teleplay for the Adult Swim and Crunchyroll series set between Ridley Scott’s film and its sequel.',
-    works:[
-      {t:'Blade Runner: Black Lotus', r:'Teleplay', c:'3 episodes'},
-      {t:'Alcon Entertainment · Sola Digital Arts', r:'Production', c:'2021'}
-    ],
-    note:'A noir where the detective is the thing being hunted. Written wet.'
-  },
-  {
-    n:'VII', roman:'VII', slug:'07-tavern-oath', gloss:'A tabletop campaign, rebuilt for Prime Video. The pilot was thrown out.',
-    title:'The Tavern Oath', years:'2022 — present',
-    caption:'Firelight, oak and pewter.',
-    sub:'Plate VII · Tavern Oath',
-    meta:'Showrunner and head writer of Critical Role’s The Legend of Vox Machina for Prime Video — a live tabletop campaign rebuilt as serialized animation.',
-    works:[
-      {t:'The Legend of Vox Machina', r:'Showrunner · Head Writer', c:'Prime Video'},
-      {t:'Executive Producer', r:'Series', c:'36 episodes'},
-      {t:'Written by', r:'Brandon Auman', c:'7 episodes'},
-      {t:'Saturn Award', r:'Winner', c:'Best Animated Series'}
-    ],
-    note:'“Figuring out what’s gonna stay and what’s gonna go — that was the hardest part of the show.” The original two-episode pilot was thrown out entirely.'
-  },
-  {
-    n:'VIII', roman:'VIII', slug:'08-night-terror', gloss:'Short first, under his own banner. Then the feature — written and directed.',
-    title:'The Night Terror', years:'2024 — 2026',
-    caption:'Three in the morning. The door is open.',
-    sub:'Plate VIII · Night Terror',
-    meta:'A seven-minute short made under his own shingle, expanded into a feature he wrote and directed himself.',
-    works:[
-      {t:'Sleepwalker', r:'Writer · Director', c:'Feature, 2026'},
-      {t:'Hayden Panettiere · Beverly D’Angelo · Mischa Barton', r:'Starring', c:'Justin Chatwin'},
-      {t:'Verdi Productions · Appian Way', r:'Produced by', c:'Brainstorm Media'},
-      {t:'Sleepwalker', r:'Writer · Exec. Producer', c:'Short, 2024'},
-      {t:'Secret Gospel', r:'Writer · Exec. Producer', c:'2024'}
-    ],
-    note:'A grieving painter, a husband in a coma, and a daughter who is not coming back. Released 9 January 2026.'
-  },
-  {
-    n:'IX', roman:'IX', slug:'09-atelier', gloss:'Abraxas: the seal on the cover, and the thing behind every chapter.',
-    title:'The Atelier', years:'The standing work',
-    caption:'Canvases, oil, and other people’s ghosts.',
-    sub:'Plate IX · Atelier',
-    meta:'Away from the page: an illustrator and a painter. A collector of old books, older toys, and artwork by other hands.',
-    works:[
-      {t:'Abraxas Productions, Inc.', r:'Owner', c:'Development · Production'},
-      {t:'Abraxas Films', r:'Banner', c:'Sleepwalker (short)'},
-      {t:'Creatures & Corridors', r:'Creator', c:'Original graphic novel'},
-      {t:'Illustration & painting', r:'Practice', c:'Ongoing'}
-    ],
-    note:'The name is old. Abraxas: the seal on the cover of this book, and the thing that sits behind every one of these chapters.'
-  }
-];
+/* ── THE REGISTER: every word comes from content/*.json (editable at admin/) ── */
+const [SITE, SLATE] = await Promise.all([loadContent('site'), loadContent('slate')]);
+const ROMAN = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV'];
+const CHAPTERS = (SLATE.projects || []).filter(p => p.published).map((p, i) => ({
+  ...p, _key: String(i), roman: ROMAN[i] || String(i + 1), slug: p.plate || ''
+}));
+const F = SITE.front || {}, MI = SITE.mission || {}, PR = SITE.printed || {}, CR = SITE.credits || {},
+      HO = SITE.honours || {}, CO = SITE.colophon || {};
+const lines = s => String(s || '').split('\n').map(inline).join('<br>');
+const orn = `<svg viewBox="0 0 120 22" preserveAspectRatio="none"><path d="M0 11h44M76 11h44M60 3l7 8-7 8-7-8z" stroke="currentColor" fill="none" stroke-width="1"/><circle cx="52" cy="11" r="1.6" fill="currentColor"/><circle cx="68" cy="11" r="1.6" fill="currentColor"/></svg>`;
+const hasTrailer = p => p.trailer && (String(p.trailer.src || '').trim() || String(p.trailer.comingSoon || '').trim());
+const first = [...String(MI.statement || ' ')][0];
+const after = String(MI.statement || '').slice(first.length);
+const listLeaf = (L, chap) => `
+  <section class="leaf leaf--apoc" data-chapter="${chap}">
+    <p class="marg">${esc(L.label)}</p>
+    <h2 class="chap__title"><span class="ink" data-ink>${esc(L.title)}</span></h2>
+    <div class="hair" aria-hidden="true"></div>
+    <ul class="apoc">${(L.items || []).map(i => `<li><b>${esc(i.title)}</b><span>${inline(i.note)}</span></li>`).join('')}</ul>
+    ${L.foot ? `<p class="marg marg--low">${inline(L.foot)}</p>` : ''}
+    ${L.gloss ? `<aside class="chap__marg" aria-hidden="true"><span></span>${esc(L.gloss)}</aside>` : ''}
+  </section>`;
+const END = CHAPTERS.length + 1;
 
-/* ── BUILD THE CODEX ──────────────────────────────────────── */
-const host = document.getElementById('chapters');
-host.innerHTML = CHAPTERS.map((c,i)=>`
-  <section class="leaf leaf--chap" data-chapter="${i+1}">
+document.getElementById('codex').innerHTML = `
+  <section class="leaf leaf--front" data-chapter="0">
+    <div class="front__orn" aria-hidden="true">${orn}</div>
+    <p class="front__super">${esc(F.super)}</p>
+    <h1 class="front__name">
+      <span class="ink" data-ink>${esc(F.name)}</span>
+      <span class="ink" data-ink>${esc(F.name2)}</span>
+    </h1>
+    <p class="front__roles">${esc(F.roles).replace(/ · /g, ' <i>·</i> ')}</p>
+    <div class="front__rule" aria-hidden="true"></div>
+    <p class="front__imprint">${lines(F.imprint)}</p>
+    <p class="front__scroll" aria-hidden="true"><span>${esc(F.cue)}</span></p>
+    <aside class="front__rubric" aria-hidden="true">${esc(F.rubric).replace(/ · /g, ' <i>·</i> ')}</aside>
+  </section>
+
+  <section class="leaf leaf--incipit" data-chapter="0">
+    <p class="marg">${esc(MI.label)}</p>
+    <p class="body body--drop body--mission">
+      <span class="drop" aria-hidden="true">${esc(first)}</span><span class="sr-only">${esc(first)}</span>${inline(after)}
+    </p>
+    ${MI.body ? `<p class="body">${inline(MI.body)}</p>` : ''}
+    <div class="hair hair--short" aria-hidden="true"></div>
+    ${MI.gloss ? `<aside class="chap__marg" aria-hidden="true"><span></span>${esc(MI.gloss)}</aside>` : ''}
+  </section>
+
+  ${CHAPTERS.map((c, i) => `
+  <section class="leaf leaf--chap" data-chapter="${i + 1}">
     <div class="chap__num" aria-hidden="true">${c.roman}</div>
     <p class="marg">Caput ${c.roman}</p>
-    <h2 class="chap__title"><span class="ink" data-ink>${c.title}</span>
-      <span class="chap__years">${c.years}</span>
+    <h2 class="chap__title"><span class="ink" data-ink>${esc(c.title)}</span>
+      <span class="chap__years">${esc(c.years)}</span>
     </h2>
-    <p class="chap__meta">${c.meta}</p>
-    <ul class="chap__index">
-      ${c.works.map(w=>`<li><div><b>${w.t}</b><i>${w.r}</i></div><em>${w.c}</em></li>`).join('')}
-    </ul>
-    <aside class="chap__marg" aria-hidden="true"><span></span>${c.gloss}</aside>
-    <p class="chap__note">${c.note}</p>
+    <p class="chap__meta">${inline(c.meta)}</p>
+    ${c.plate ? `<figure class="chap__plate">
+      <img src="${esc(c.plate)}" alt="" loading="lazy" decoding="async">
+      ${hasTrailer(c) ? trailerControl(c, esc) : ''}
+    </figure>` : ''}
+    ${(c.works || []).length ? `<ul class="chap__index">
+      ${c.works.map(w => `<li><div><b>${esc(w.t)}</b><i>${esc(w.r)}</i></div><em>${esc(w.c)}</em></li>`).join('')}
+    </ul>` : ''}
+    ${c.gloss ? `<aside class="chap__marg" aria-hidden="true"><span></span>${esc(c.gloss)}</aside>` : ''}
+    ${c.note ? `<p class="chap__note">${inline(c.note)}</p>` : ''}
     <div class="leaf__foot" aria-hidden="true">
       <span class="leaf__tail"></span>
       <span class="leaf__folio">fol. ${c.roman}<sup>${i % 2 ? 'v' : 'r'}</sup></span>
     </div>
-  </section>`).join('');
+  </section>`).join('')}
 
-document.getElementById('year').textContent = 'MMXXVI';
+  ${CR.show && CR.items?.length ? listLeaf(CR, END) : ''}
+  ${PR.show !== false && PR.items?.length ? listLeaf(PR, END) : ''}
 
-/* the closing leaves get their glosses too */
-[['apocGloss','Comics, tie-ins and one original property of his own — drawn by Andrea Mutti, with covers by Sienkiewicz and Gene Ha.'],
- ['honGloss','A Saturn on the shelf. Three summonses from the Television Academy, across two studios and twelve years.']
-].forEach(([id, text]) => {
-  const el = document.getElementById(id);
-  if (el) el.textContent = text;
+  ${HO.show !== false && HO.items?.length ? `
+  <section class="leaf leaf--hon" data-chapter="${END}">
+    <p class="marg">${esc(HO.label)}</p>
+    <h2 class="chap__title"><span class="ink" data-ink>${esc(HO.title)}</span></h2>
+    <div class="hair" aria-hidden="true"></div>
+    <ol class="hon">${HO.items.map(i => `<li><i>${esc(i.kind)}</i><b>${esc(i.value)}</b><span>${inline(i.note)}</span></li>`).join('')}</ol>
+    ${HO.gloss ? `<aside class="chap__marg" aria-hidden="true"><span></span>${esc(HO.gloss)}</aside>` : ''}
+  </section>` : ''}
+
+  <section class="leaf leaf--colo" data-chapter="${END}">
+    <p class="marg">${esc(CO.label)}</p>
+    <h2 class="colo__mark"><span class="ink" data-ink>${esc(CO.mark)}</span></h2>
+    <p class="colo__sub">${esc(CO.sub)}</p>
+    <div class="hair hair--short" aria-hidden="true"></div>
+    <p class="body body--sm">${inline(CO.body)}</p>
+    <ul class="colo__links">
+      ${(CO.links || []).map((l, n) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"><span>${(ROMAN[n] || '').toLowerCase()}</span>${esc(l.label)}<em>${esc(l.note || '')}</em></a></li>`).join('')}
+    </ul>
+    <div class="front__orn colo__orn" aria-hidden="true">${orn}</div>
+    <p class="colo__end">${esc(CO.end)} — <span id="year">MMXXVI</span></p>
+  </section>`;
+
+document.title = SITE.meta?.title || document.title;
+
+/* trailers */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-trailer]');
+  if (!b) return;
+  const c = CHAPTERS.find(x => x._key === b.dataset.trailer);
+  if (c) openTrailer({ src: c.trailer.src, title: c.title, poster: c.trailer.poster || c.plate });
 });
 
 /* ── SMOOTH SCROLL ────────────────────────────────────────── */
@@ -320,7 +268,7 @@ let frontPlate = plateA, backPlate = plateB, plateFade = 1;
 const texCache = new Map();
 function plateTexture(slug){
   if (!texCache.has(slug)) {
-    const t = loader.load(`assets/frames/${slug}.webp`);
+    const t = loader.load(slug);
     t.colorSpace = THREE.SRGBColorSpace;
     texCache.set(slug, t);
   }
@@ -370,7 +318,7 @@ addEventListener('scroll', readScroll, { passive:true });
 readScroll();
 
 /* per-chapter armillary keys — each chapter gets its own configuration */
-const KEYS = CHAPTERS.map((_, i) => ([
+const KEYS = Array.from({ length: Math.max(1, CHAPTERS.length) }, (_, i) => ([
   { x: 0.46 * Math.sin(i * 1.07 + 0.3), y: 0.40 * Math.cos(i * 0.83), z: i * 0.22 },
   { x: 0.42 * Math.cos(i * 0.91 + 1.1), y: 0.44 * Math.sin(i * 1.19), z: -0.3 + i * 0.31 },
   { x: 0.38 * Math.sin(i * 0.77 + 2.2), y: 0.36 * Math.cos(i * 1.31 + .6), z: 0.6 - i * 0.15 }
@@ -455,8 +403,8 @@ function setChapter(idx){
     return;
   }
   const c = CHAPTERS[idx - 1];
-  if (activeSlug === c.slug) return;
-  activeSlug = c.slug;
+  if (activeSlug === 'c' + c._key) return;
+  activeSlug = 'c' + c._key;
 
   numEl.textContent = c.roman;
   capEl.textContent = c.caption;
@@ -466,6 +414,7 @@ function setChapter(idx){
   emberTarget = 22 + (idx % 4) * 7;
 
   // swap the tipped-in plate
+  if (!c.slug) return;
   const tex = plateTexture(c.slug);
   [frontPlate, backPlate] = [backPlate, frontPlate];
   frontPlate.material.map = tex;
@@ -499,7 +448,7 @@ if (reduced) {
   document.querySelectorAll('.leaf').forEach(el => el.classList.add('in'));
   lampTarget = 46; emberTarget = 28; ignition = 1;
   lamp.intensity = 46; ember.intensity = 28;
-  frontPlate.material.map = plateTexture(CHAPTERS[0].slug);
+  if (CHAPTERS[0]?.slug) frontPlate.material.map = plateTexture(CHAPTERS[0].slug);
   frontPlate.material.color.set(0xEFDCBB);
 } else {
   // the lamp comes up as soon as there is a frame to show it in

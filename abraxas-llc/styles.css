@@ -512,9 +512,59 @@ body{
   .plate__caption{max-width:12rem}
 }
 
+
+/* ════════ the mission, the tipped-in plates, the trailer ════════ */
+.body--mission{font-size:clamp(1.3rem,1.9vw,1.75rem);line-height:1.5;color:var(--ink);
+  font-variation-settings:'opsz' 60,'wght' 340,'WONK' 1,'SOFT' 30;font-style:italic}
+
+.chap__plate{position:relative;margin:2.2rem 0 .4rem;aspect-ratio:16/9;overflow:hidden;
+  background:#1A130B;border:1px solid rgba(60,42,20,.35);
+  box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 18px 40px -18px rgba(31,24,16,.55);
+  opacity:0;transform:translateY(1.2rem) rotate(-.4deg);transition:opacity 1.2s var(--ease) .3s,transform 1.4s var(--ease) .3s}
+.in .chap__plate{opacity:1;transform:rotate(-.4deg)}
+.chap__plate img{width:100%;height:100%;object-fit:cover;filter:sepia(.18) contrast(1.04)}
+.chap__plate::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(0deg,rgba(12,9,6,.75),transparent 55%);box-shadow:inset 0 0 0 6px rgba(237,224,200,.08)}
+.chap__plate .tr-play,.chap__plate .tr-soon{position:absolute;z-index:2;left:1.1rem;bottom:1rem}
+
+.tr-play{display:inline-flex;align-items:center;gap:.85rem;background:none;border:0;cursor:pointer;color:#F6EDDA;
+  font:inherit;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;font-weight:600;font-stretch:80%}
+.tr-play__disc{display:grid;place-items:center;width:3.2rem;height:3.2rem;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#E8B65C,var(--gold-lit) 45%,#7C561A);color:#1F1810;
+  box-shadow:0 0 0 0 rgba(201,146,47,.55),inset 0 1px 0 rgba(255,240,200,.5);animation:trPulse 2.6s ease-out infinite;
+  transition:transform .5s var(--ease)}
+.tr-play__disc svg{width:1.15rem;height:1.15rem;fill:currentColor;margin-left:.12rem}
+.tr-play:hover .tr-play__disc,.tr-play:focus-visible .tr-play__disc{transform:scale(1.08) rotate(-4deg)}
+.tr-play:focus-visible{outline:2px solid var(--gold-lit);outline-offset:6px}
+@keyframes trPulse{70%{box-shadow:0 0 0 1.1rem rgba(201,146,47,0),inset 0 1px 0 rgba(255,240,200,.5)}100%{box-shadow:0 0 0 0 rgba(201,146,47,0),inset 0 1px 0 rgba(255,240,200,.5)}}
+.tr-soon{display:inline-flex;align-items:center;gap:.6rem;font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;
+  font-weight:600;font-stretch:80%;color:#F1DDB4;padding:.5rem .85rem;border:1px solid rgba(201,146,47,.5);
+  background:rgba(12,9,6,.62);backdrop-filter:blur(4px)}
+.tr-soon::before{content:'';width:.42rem;height:.42rem;border-radius:50%;background:var(--rust);animation:trBlink 1.8s ease-in-out infinite}
+@keyframes trBlink{50%{opacity:.25}}
+
+.tr{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;display:none;place-items:center}
+.tr[open]{display:grid}
+.tr::backdrop{background:rgba(8,6,4,.93);backdrop-filter:blur(6px)}
+.tr__frame{width:min(94vw,calc(84vh * 16 / 9));animation:trIn .6s var(--ease) both}
+@keyframes trIn{from{opacity:0;transform:scale(.97)}}
+.tr__stage{position:relative;aspect-ratio:16/9;background:#000;border:1px solid rgba(201,146,47,.45);
+  box-shadow:0 0 0 6px rgba(12,9,6,.9),0 0 0 7px rgba(201,146,47,.25),0 40px 120px rgba(0,0,0,.8)}
+.tr__stage iframe,.tr__stage video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.tr__bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:1.1rem;
+  font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;font-stretch:80%;color:#E4CFA6}
+.tr__close{background:none;border:1px solid rgba(201,146,47,.45);color:#F6EDDA;padding:.55rem 1rem;font:inherit;cursor:pointer}
+.tr__close:hover,.tr__close:focus-visible{border-color:var(--gold-lit);color:#fff}
+html.tr-open{overflow:hidden}
+
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms!important;animation-iteration-count:1!important;
     transition-duration:.01ms!important}
   [data-ink],.drop,.body,.marg,.hair,ul,ol,.chap__num{opacity:1!important;filter:none!important;transform:none!important}
   .strike{display:none}
+}
+
+/* keep the reading column clear of the margin glosses on mid-width screens */
+@media (min-width:1241px){
+  .leaf:has(> .chap__marg) > :not(.chap__marg):not(.chap__num):not(.leaf__foot){max-width:min(var(--measure),calc(100% - var(--margcol) - 2.4rem))}
 }
