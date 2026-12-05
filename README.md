@@ -1,64 +1,124 @@
-# abraxussite
+# The Grimoire — Abraxas Productions, Inc.
 
-Two distinct sites live in this repository. They are deliberately *not* the same
-design — one belongs to the company, one belongs to the man.
+The website for Abraxas Productions, Inc. (Brandon Auman, showrunner, writer and
+executive producer). It's built as an illuminated codex: a fixed, lamp-lit
+reading table on the left and a vellum leaf that turns on the right.
 
-## Live
+## Hosting
 
-Served by GitHub Pages from `main`:
+The site *is* this repository's root: there's no build step and no subfolder.
+
+- **Netlify:** `netlify.toml` publishes `.` with no build command, so a
+  site connected to this repo serves it as-is.
+- **GitHub Pages:** it also serves from `main` / root, at
+  <https://marcusg999.github.io/abraxussite/>.
+
+The editor lives at **`/admin/`** on whichever address you use. It saves
+straight to this repository, and both hosts redeploy on every save.
+
+The earlier `brandon/` and `nine-ether/` sites were removed from `main` when the
+Grimoire moved to the root. They're still in the git history, at commit
+`1764507` and earlier.
+
+## Run it
+
+```bash
+./serve.command          # or:
+python3 -m http.server 8899
+```
+
+Then open <http://localhost:8899>. Zero build step — plain HTML, CSS and ES
+modules, servable from any static host.
+
+## The design contract
 
 | | |
 |---|---|
-| **Brandon Auman** | <https://marcusg999.github.io/abraxussite/brandon/> |
-| **Abraxas Productions** | <https://marcusg999.github.io/abraxussite/abraxas-llc/> |
-| **Nine Ether** (alt. direction for Brandon) | <https://marcusg999.github.io/abraxussite/nine-ether/> |
+| **Direction** | The Grimoire — the career as a restricted manuscript |
+| **Palette** | vellum `#EDE0C8` · iron-gall ink `#1F1810` · gold leaf `#C9922F` · rust `#A8391C` |
+| **Type** | Fraunces variable (`opsz` / `wght` / `SOFT` / `WONK`) · Archivo variable (`wdth`) |
+| **Layout** | Split screen — left pane fixed, right pane scrolls |
+| **Hero moment** | The seal wakes: a struck gold rule, then the lamp comes up on a turning Abraxas seal |
 
-The new **Saturn** site for Abraxas Productions is a separate site in its own
-repository: [marcusg999/Saturn](https://github.com/marcusg999/Saturn).
+### The three techniques, integrated
 
-The repository root redirects to Brandon's site. To make Abraxas the front door
-instead, change the two `./brandon/` references in the root `index.html`.
+1. **Real WebGL** (Three.js r169) — the seal is genuine geometry: an engraved
+   disc whose bump relief is driven by the seal texture, a metal rim, and three
+   counter-rotating armillary rings, lit by a warm key and a rust ember inside a
+   painted equirectangular environment. Metal without an environment renders
+   black; that env map *is* the lamplight the gold reflects.
+2. **Broken editorial grid** — nothing is centered. Chapter numerals and the
+   given name hang off the leaf and over the dark table; glosses sit in the
+   outer margin; folio marks close each leaf.
+3. **Scroll choreography** — one scrubbed timeline drives the seal's rotation,
+   the camera dolly, the lamp intensity, the armillary re-keying and the
+   per-leaf staged reveals. Each chapter throws its own plate onto the wall
+   behind the seal, feathered so it reads as projected rather than pasted.
 
-`.nojekyll` is present so Pages publishes the tree verbatim rather than running
-it through Jekyll — without it the root URL serves this README in a stock theme,
-and Jekyll silently drops any path beginning with an underscore.
+## Editing (no code)
 
-## `abraxas-llc/` — "The Grimoire"
+Open **`admin/`** on the live site and sign in with email and password. It has two tabs:
 
-**Earmarked for Abraxas Productions, Inc.** The company site.
+- **Book copy:** the frontispiece, mission (incipit), printed works, honours and
+  colophon. The *Selected Television* leaf is there too; it's hidden by default,
+  per Brandon's notes, and the **Show** toggle brings it back.
+- **Chapters & trailers:** one chapter per project, in order. Delete a chapter
+  or untick **Published** to hide it. Each chapter has a plate (upload a new one
+  or keep the current one) and a trailer.
 
-The company as an illuminated codex: a fixed, lamp-lit reading table on the left
-carrying a real 3D Abraxas seal, a vellum leaf that turns on the right. The book
-opens on Abraxas and its mission. Its chapters are the slate (the Untitled Series)
-and the house itself, and each chapter has a tipped-in plate with a trailer player. Every word is editable at
-[`abraxas-llc/admin/`](https://marcusg999.github.io/abraxussite/abraxas-llc/admin/)
-with an email and password.
+**Trailers.** Set *Trailer → src* to a YouTube link, a Vimeo link (unlisted links
+work too) or an uploaded video file (50 MB maximum). Until a trailer is set, the
+plate shows *Trailer coming soon*. If *comingSoon* is blank too, the plate shows
+no badge at all.
 
-```bash
-cd abraxas-llc && ./serve.command
+**First time only:** the editor asks for a GitHub fine-grained token for this
+repository with *Contents: Read and write*, and for the first email and password.
+The token is encrypted in `admin/vault.json` (PBKDF2-SHA256 600k → AES-256-GCM),
+and emails are stored only as hashes. More logins can be added under **Logins**.
+This vault is separate from every other site's.
+
+**Forgotten password.** There's no email server, so a reset works one of three ways:
+
+1. **Recovery code.** Each login gets a one-time code like
+   `K7Q2M-9XAD4-…`, shown once when the login is made. On the sign-in page, choose
+   *Forgot your password?* and enter email + code + new password. The code is used
+   up and a new one is shown. You can make a fresh code any time under
+   **Logins → My recovery code**.
+2. **Another login.** Anyone signed in can use **Logins → Reset password** to
+   set a temporary password for someone else.
+3. **A new GitHub token.** This is the last resort, under *No recovery code?*. A fresh
+   token starts the logins over, and every other login has to be added again.
+
+## Structure
+
+```
+index.html        the reading table and an empty codex
+app.js            renders the codex from content/, runs the Three.js scene
+styles.css        the codex design system
+content/
+  site.json       book copy        ← edited by admin/
+  slate.json      chapters         ← edited by admin/
+lib/              trailer player, safe markdown
+admin/            the editor and its encrypted vault
+assets/
+  frames/         chapter plates (WebP)
+  seal.webp       the Abraxas seal — albedo + bump map for the 3D disc
+  vellum.webp     the leaf texture
+  fonts/          self-hosted Fraunces + Archivo variable subsets
+  uploads/        files uploaded from the editor
+vendor/           three.js, lenis
 ```
 
-Full design contract and build notes: [`abraxas-llc/README.md`](abraxas-llc/README.md).
+## Notes
 
-## `brandon/` — Brandon Auman
-
-**The personal site.** A different animal entirely: science, sacred geometry,
-mysticism, the occult, UAP and the cosmic unexplained.
-
-```bash
-cd brandon && ./serve.command
-```
-
-## `nine-ether/` — "Nine Ether"
-
-A second, deliberately different direction for Brandon: a chrome orrery on
-vaporwave pastel, nine works set turning on their own orbits. Kept alongside
-rather than replacing the Abduction Log so the two can be compared live.
-
-```bash
-cd nine-ether && ./serve.command
-```
-
----
-
-All three are zero-build — plain HTML, CSS and ES modules, servable from any static host.
+- Page weight stays near 1 MB, including the plates, both variable fonts and
+  Three.js. The plates were originally 22 MB of PNG; that starved first paint
+  badly enough to delay the opening sequence by several seconds.
+- The opening curtain is pure CSS animation, deliberately: it runs on the
+  compositor, so it lifts on schedule no matter how long the WebGL context takes
+  to warm up.
+- Respects `prefers-reduced-motion` — the curtain is skipped and every leaf
+  renders in its resting state.
+- Content is drawn from public records (IMDb, TMDB, the Television Academy,
+  Wikipedia, Simon & Schuster, Goodreads). No photographs of any real person are
+  used or synthesized, and no third-party characters appear in the artwork.

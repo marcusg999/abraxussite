@@ -2,34 +2,57 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brandon Auman</title>
-<meta name="description" content="Brandon Auman. Saturn Award–winning, Emmy-nominated writer, showrunner and executive producer. Owner, Abraxas Productions, Inc.">
-<link rel="canonical" href="https://marcusg999.github.io/abraxussite/brandon/">
-<meta http-equiv="refresh" content="0; url=./brandon/">
-<link rel="icon" href="brandon/assets/icon.png">
-<style>
-  html,body{height:100%}
-  body{
-    margin:0;background:#0A0705;color:#F2E7D5;
-    font:500 .7rem/1.6 system-ui,sans-serif;
-    letter-spacing:.28em;text-transform:uppercase;
-    display:grid;place-items:center;text-align:center;padding:2rem;
-  }
-  a{color:#E8A33D;text-decoration:none;border-bottom:1px solid rgba(232,163,61,.4);padding-bottom:.2rem}
-  a:hover{color:#FFD8A0}
-  p{margin:0 0 1.6rem;color:#7B6A51}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abraxas Productions — Brandon Auman</title>
+<meta name="description" content="Abraxas Productions, Inc. Genre film and television from showrunner, writer and executive producer Brandon Auman.">
+<meta property="og:title" content="Abraxas Productions — Brandon Auman">
+<meta property="og:description" content="The register of Abraxas Productions. Showrunner · Writer · Executive Producer.">
+<meta property="og:image" content="assets/icon.png">
+<meta name="theme-color" content="#0C0906">
+<link rel="icon" href="assets/icon.png">
+<link rel="preload" as="image" href="assets/seal.webp" fetchpriority="high" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-var.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin.woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Abraxas Productions, Inc.",
+"founder":{"@type":"Person","name":"Brandon Auman","jobTitle":["Showrunner","Writer","Executive Producer"],
+"sameAs":["https://www.imdb.com/name/nm1737422/"]}}
+</script>
 </head>
-<body>
-  <div>
-    <p>Brandon Auman</p>
-    <a href="./brandon/">Enter the log</a>
-    <p style="margin:2.4rem 0 0;font-size:.62rem;line-height:2.4">
-      <a href="./nine-ether/" style="color:#7B6A51;border-color:rgba(123,106,81,.35)">Nine Ether (alt. direction)</a><br>
-      <a href="./abraxas-llc/" style="color:#7B6A51;border-color:rgba(123,106,81,.35)">Abraxas Productions, Inc.</a>
-    </p>
+<body class="is-sealed">
+
+<!-- ══ THE STRIKE: pre-ignition curtain ══ -->
+<div class="strike" id="strike" aria-hidden="true">
+  <div class="strike__rule"></div>
+</div>
+
+<!-- ══ LEFT PANE — FIXED. The reading table. ══ -->
+<div class="plate" id="plate">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="plate__lamp" aria-hidden="true"></div>
+  <div class="plate__vig" aria-hidden="true"></div>
+
+  <div class="plate__apparatus">
+    <div class="plate__folio"><span id="plateNum">—</span></div>
+    <div class="plate__caption">
+      <em id="plateCap">Abraxas Productions, Inc.</em>
+      <span id="plateSub">Sigillum</span>
+    </div>
   </div>
-  <script>location.replace('./brandon/');</script>
+
+  <div class="plate__meter" aria-hidden="true"><i id="meterFill"></i></div>
+</div>
+
+<!-- ══ RIGHT PANE — SCROLLS. The codex. ══ -->
+<main class="codex" id="codex"></main>
+<noscript><p style="padding:2rem;color:#EDE0C8">Abraxas Productions, Inc. — Brandon Auman, showrunner, writer and executive producer.
+  <a href="https://www.imdb.com/name/nm1737422/" style="color:#C9922F">Full filmography on IMDb</a>.</p></noscript>
+
+<!-- paper grain + ink noise overlay -->
+<svg class="noisedef" aria-hidden="true"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></svg>
+<div class="grain" aria-hidden="true"></div>
+
+<script type="module" src="app.js"></script>
 </body>
 </html>
