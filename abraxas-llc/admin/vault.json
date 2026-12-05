@@ -1,1 +1,24 @@
-{"v":1,"users":[]}
+{
+  "v": 1,
+  "token": {
+    "iv": "uOMaR5ZkrdQ6MxSd",
+    "ct": "EoTWn0QBYGXE/o0POxqn+//Mje3NSlH74yI+89GcR1ZVNox3Xra+JL4bT812c+JZkTwP2q4TnSRoMlenocxivX82BV1CkKY0EMIGzZyxndJqwCf3j35QDeRpUxfAN62DOjxvnfsh1rCNGASu4Q=="
+  },
+  "users": [
+    {
+      "id": "L7knURlV4fXk9+ManwCoqjUgMY5WlTqooyBmnhPx+1c=",
+      "label": "Brandon",
+      "salt": "XB2X9FURaNZza9fYRmAOBQ==",
+      "iter": 600000,
+      "iv": "3UxnVT2RpG8s3miv",
+      "ct": "oAfFE19EW07Ql8a6bK4IiZ3QKudgJ6jUyOSQyJAXUYeeWF4wtJ8uFQfoUj24Sx+f",
+      "created": "2026-12-05",
+      "rec": {
+        "salt": "7wQq7fwBWPOgveMmUlLmGA==",
+        "iter": 600000,
+        "iv": "Ee7lOlfQBt29MYYS",
+        "ct": "NrV5rV33fM0GTFk1fKOc570kIwcDZO7IziK79YJGX4QFjNY6R/5woScM4ZVE3LUO"
+      }
+    }
+  ]
+}
