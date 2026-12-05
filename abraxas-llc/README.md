@@ -39,23 +39,51 @@ modules, servable from any static host.
    per-leaf staged reveals. Each chapter throws its own plate onto the wall
    behind the seal, feathered so it reads as projected rather than pasted.
 
+## Editing (no code)
+
+Open **`admin/`** on the live site and sign in with email and password. It has two tabs:
+
+- **Book copy:** the frontispiece, mission (incipit), printed works, honours and
+  colophon. The *Selected Television* leaf is there too; it's hidden by default,
+  per Brandon's notes, and the **Show** toggle brings it back.
+- **Chapters & trailers:** one chapter per project, in order. Delete a chapter
+  or untick **Published** to hide it. Each chapter has a plate (upload a new one
+  or keep the current one) and a trailer.
+
+**Trailers.** Set *Trailer → src* to a YouTube link, a Vimeo link (unlisted links
+work too) or an uploaded video file (50 MB maximum). Until a trailer is set, the
+plate shows *Trailer coming soon*. If *comingSoon* is blank too, the plate shows
+no badge at all.
+
+**First time only:** the editor asks for a GitHub fine-grained token for this
+repository with *Contents: Read and write*, and for the first email and password.
+The token is encrypted in `admin/vault.json` (PBKDF2-SHA256 600k → AES-256-GCM),
+and emails are stored only as hashes. More logins can be added under **Logins**.
+This vault is separate from every other site's.
+
 ## Structure
 
 ```
-index.html      frontispiece, incipit, apocrypha, honours, colophon
-app.js          the register (all credits), codex renderer, Three.js scene
-styles.css      the codex design system
+index.html        the reading table and an empty codex
+app.js            renders the codex from content/, runs the Three.js scene
+styles.css        the codex design system
+content/
+  site.json       book copy        ← edited by admin/
+  slate.json      chapters         ← edited by admin/
+lib/              trailer player, safe markdown
+admin/            the editor and its encrypted vault
 assets/
-  frames/       nine generated chapter plates (WebP)
-  seal.webp     the Abraxas seal — albedo + bump map for the 3D disc
-  vellum.webp   the leaf texture
-  fonts/        self-hosted Fraunces + Archivo variable subsets
-vendor/         three.js, lenis
+  frames/         chapter plates (WebP)
+  seal.webp       the Abraxas seal — albedo + bump map for the 3D disc
+  vellum.webp     the leaf texture
+  fonts/          self-hosted Fraunces + Archivo variable subsets
+  uploads/        files uploaded from the editor
+vendor/           three.js, lenis
 ```
 
 ## Notes
 
-- Total page weight ≈ 1.3 MB including all nine plates, both variable fonts and
+- Page weight stays near 1 MB, including the plates, both variable fonts and
   Three.js. The plates were originally 22 MB of PNG; that starved first paint
   badly enough to delay the opening sequence by several seconds.
 - The opening curtain is pure CSS animation, deliberately: it runs on the

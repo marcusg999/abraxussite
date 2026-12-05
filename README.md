@@ -13,6 +13,9 @@ Served by GitHub Pages from `main`:
 | **Abraxas Productions** | <https://marcusg999.github.io/abraxussite/abraxas-llc/> |
 | **Nine Ether** (alt. direction for Brandon) | <https://marcusg999.github.io/abraxussite/nine-ether/> |
 
+The new **Saturn** site for Abraxas Productions is a separate site in its own
+repository: [marcusg999/Saturn](https://github.com/marcusg999/Saturn).
+
 The repository root redirects to Brandon's site. To make Abraxas the front door
 instead, change the two `./brandon/` references in the root `index.html`.
 
@@ -24,10 +27,13 @@ and Jekyll silently drops any path beginning with an underscore.
 
 **Earmarked for Abraxas Productions, Inc.** The company site.
 
-The career as an illuminated codex: a fixed, lamp-lit reading table on the left
-carrying a real 3D Abraxas seal, a vellum leaf that turns on the right. Vellum,
-iron-gall ink, gold leaf and rust; Fraunces and Archivo variable; nine chapters
-of credits set as manuscript.
+The company as an illuminated codex: a fixed, lamp-lit reading table on the left
+carrying a real 3D Abraxas seal, a vellum leaf that turns on the right. The book
+opens on Abraxas and its mission. Its chapters are the slate (the Untitled Series,
+*Sleepwalker*, *Secret Gospel*) and the house itself, and each chapter has a tipped-in
+plate with a trailer player. Every word is editable at
+[`abraxas-llc/admin/`](https://marcusg999.github.io/abraxussite/abraxas-llc/admin/)
+with an email and password.
 
 ```bash
 cd abraxas-llc && ./serve.command

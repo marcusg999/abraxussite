@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "title": "Abraxas Productions — Brandon Auman",
+    "description": "Abraxas Productions, Inc. Genre film and television from showrunner, writer and executive producer Brandon Auman."
+  },
+  "front": {
+    "super": "Being the register of the house of",
+    "name": "Abraxas",
+    "name2": "Productions",
+    "roles": "Brandon Auman · Showrunner · Writer · Executive Producer",
+    "imprint": "Genre film and television, from development through production.\nSaturn Award winner. Emmy nominee, thrice over.",
+    "rubric": "Abraxas Productions · Incorporated",
+    "cue": "turn the leaf"
+  },
+  "mission": {
+    "label": "Incipit",
+    "_note": "Placeholder — replace with Brandon's own mission statement. The first letter becomes the illuminated capital.",
+    "statement": "We make genre stories with the weight of myth — horror, the uncanny and the cosmic — for film and television.",
+    "body": "Abraxas Productions develops and produces original and adapted work for the screen, led by showrunner, writer and executive producer Brandon Auman. What follows is the register of the work now in hand.",
+    "gloss": "ΑΒΡΑΣΑΞ. Add the letters as numbers and they come to 365 — one heaven for every day of the year."
+  },
+  "printed": {
+    "show": true,
+    "label": "Apocrypha",
+    "title": "The Printed Works",
+    "items": [
+      { "title": "Creatures & Corridors", "note": "Original graphic novel · with Andrea Mutti · premiere editions by Bill Sienkiewicz & Gene Ha" }
+    ],
+    "foot": "",
+    "gloss": "One original property of his own — drawn by Andrea Mutti, with covers by Sienkiewicz and Gene Ha."
+  },
+  "credits": {
+    "show": false,
+    "_note": "Hidden by default per Brandon's notes. Tick “Show” to add this leaf back to the book.",
+    "label": "Selected Television",
+    "title": "Earlier Registers",
+    "items": [
+      { "title": "The Legend of Vox Machina", "note": "Showrunner · Head Writer · Executive Producer — Prime Video" },
+      { "title": "Star Wars Resistance", "note": "Head Writer · Executive Producer — Lucasfilm Animation" },
+      { "title": "Blade Runner: Black Lotus", "note": "Teleplay — 2021" }
+    ],
+    "gloss": ""
+  },
+  "honours": {
+    "show": true,
+    "label": "Honours",
+    "title": "Marks of Recognition",
+    "items": [
+      { "kind": "Saturn Award", "value": "Winner", "note": "The Legend of Vox Machina" },
+      { "kind": "Emmy nomination", "value": "2020", "note": "Outstanding Children's Program — Star Wars Resistance, as Executive Producer" },
+      { "kind": "Emmy nomination", "value": "2019", "note": "Outstanding Children's Program — Star Wars Resistance, as Executive Producer" },
+      { "kind": "Emmy nomination", "value": "2014", "note": "Outstanding Animated Program — Teenage Mutant Ninja Turtles" }
+    ],
+    "gloss": "A Saturn on the shelf. Three summonses from the Television Academy."
+  },
+  "colophon": {
+    "label": "Colophon",
+    "mark": "Abraxas",
+    "sub": "Productions, Inc.",
+    "body": "Development, writing and production. Enquiries by way of the channels below.",
+    "imdbLabel": "Full filmography on IMDb",
+    "imdbUrl": "https://www.imdb.com/name/nm1737422/",
+    "links": [
+      { "label": "IMDb", "note": "full filmography", "url": "https://www.imdb.com/name/nm1737422/" },
+      { "label": "LinkedIn", "note": "professional", "url": "https://www.linkedin.com/in/brandon-auman-02b5a54/" },
+      { "label": "Instagram", "note": "paintings & ephemera", "url": "https://www.instagram.com/brandon_auman/" }
+    ],
+    "end": "Explicit liber."
+  }
+}
