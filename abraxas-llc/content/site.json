@@ -20,14 +20,13 @@
     "gloss": "ΑΒΡΑΣΑΞ. Add the letters as numbers and they come to 365 — one heaven for every day of the year."
   },
   "printed": {
-    "show": true,
+    "show": false,
     "label": "Apocrypha",
     "title": "The Printed Works",
-    "items": [
-      { "title": "Creatures & Corridors", "note": "Original graphic novel · with Andrea Mutti · premiere editions by Bill Sienkiewicz & Gene Ha" }
-    ],
+    "items": [],
     "foot": "",
-    "gloss": "One original property of his own — drawn by Andrea Mutti, with covers by Sienkiewicz and Gene Ha."
+    "gloss": "",
+    "_note": "Hidden. Tick “Show” and add items to bring a Printed Works leaf back."
   },
   "credits": {
     "show": false,
@@ -35,9 +34,18 @@
     "label": "Selected Television",
     "title": "Earlier Registers",
     "items": [
-      { "title": "The Legend of Vox Machina", "note": "Showrunner · Head Writer · Executive Producer — Prime Video" },
-      { "title": "Star Wars Resistance", "note": "Head Writer · Executive Producer — Lucasfilm Animation" },
-      { "title": "Blade Runner: Black Lotus", "note": "Teleplay — 2021" }
+      {
+        "title": "The Legend of Vox Machina",
+        "note": "Showrunner · Head Writer · Executive Producer — Prime Video"
+      },
+      {
+        "title": "Star Wars Resistance",
+        "note": "Head Writer · Executive Producer — Lucasfilm Animation"
+      },
+      {
+        "title": "Blade Runner: Black Lotus",
+        "note": "Teleplay — 2021"
+      }
     ],
     "gloss": ""
   },
@@ -46,10 +54,26 @@
     "label": "Honours",
     "title": "Marks of Recognition",
     "items": [
-      { "kind": "Saturn Award", "value": "Winner", "note": "The Legend of Vox Machina" },
-      { "kind": "Emmy nomination", "value": "2020", "note": "Outstanding Children's Program — Star Wars Resistance, as Executive Producer" },
-      { "kind": "Emmy nomination", "value": "2019", "note": "Outstanding Children's Program — Star Wars Resistance, as Executive Producer" },
-      { "kind": "Emmy nomination", "value": "2014", "note": "Outstanding Animated Program — Teenage Mutant Ninja Turtles" }
+      {
+        "kind": "Saturn Award",
+        "value": "Winner",
+        "note": "The Legend of Vox Machina"
+      },
+      {
+        "kind": "Emmy nomination",
+        "value": "2020",
+        "note": "Outstanding Children's Program — Star Wars Resistance, as Executive Producer"
+      },
+      {
+        "kind": "Emmy nomination",
+        "value": "2019",
+        "note": "Outstanding Children's Program — Star Wars Resistance, as Executive Producer"
+      },
+      {
+        "kind": "Emmy nomination",
+        "value": "2014",
+        "note": "Outstanding Animated Program — Teenage Mutant Ninja Turtles"
+      }
     ],
     "gloss": "A Saturn on the shelf. Three summonses from the Television Academy."
   },
@@ -61,9 +85,21 @@
     "imdbLabel": "Full filmography on IMDb",
     "imdbUrl": "https://www.imdb.com/name/nm1737422/",
     "links": [
-      { "label": "IMDb", "note": "full filmography", "url": "https://www.imdb.com/name/nm1737422/" },
-      { "label": "LinkedIn", "note": "professional", "url": "https://www.linkedin.com/in/brandon-auman-02b5a54/" },
-      { "label": "Instagram", "note": "paintings & ephemera", "url": "https://www.instagram.com/brandon_auman/" }
+      {
+        "label": "IMDb",
+        "note": "full filmography",
+        "url": "https://www.imdb.com/name/nm1737422/"
+      },
+      {
+        "label": "LinkedIn",
+        "note": "professional",
+        "url": "https://www.linkedin.com/in/brandon-auman-02b5a54/"
+      },
+      {
+        "label": "Instagram",
+        "note": "paintings & ephemera",
+        "url": "https://www.instagram.com/brandon_auman/"
+      }
     ],
     "end": "Explicit liber."
   }
