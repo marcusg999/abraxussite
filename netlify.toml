@@ -1,0 +1,12 @@
+# Plain static site: no build step, publish the repository root.
+[build]
+  publish = "."
+  command = ""
+
+# the editor should never be indexed or framed
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "no-referrer"
