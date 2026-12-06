@@ -155,7 +155,7 @@ body{
 
 .leaf{
   position:relative;
-  padding:clamp(4.5rem,11vh,10rem) var(--leaf-pad);
+  padding:clamp(2.25rem,5vh,4rem) var(--leaf-pad);
   max-width:calc(var(--measure) + var(--margcol) + 2 * var(--leaf-pad));
 }
 
@@ -291,9 +291,9 @@ body{
 .hair--short{width:38%;margin-top:2.8rem}
 
 /* ── CHAPTERS ───────────────────────────────────────────── */
-.leaf--chap{padding-top:clamp(6rem,16vh,13rem);padding-bottom:clamp(4rem,10vh,8rem)}
+.leaf--chap{padding-top:clamp(3.5rem,8vh,6rem);padding-bottom:clamp(1.75rem,4vh,3rem)}
 .chap__num{
-  position:absolute;left:0;top:clamp(3.4rem,9vh,7rem);
+  position:absolute;left:0;top:clamp(1.2rem,3vh,2.4rem);
   transform:translateX(-58%);
   font-family:'Fraunces';
   font-variation-settings:'opsz' 144,'wght' 200,'WONK' 1,'SOFT' 0;
@@ -349,7 +349,7 @@ body{
 /* outer-margin gloss — the third of the leaf a codex never leaves empty */
 .chap__marg{
   position:absolute;right:var(--leaf-pad);
-  top:clamp(11rem,26vh,19rem);
+  top:clamp(6.5rem,15vh,11rem);
   width:var(--margcol);max-width:var(--margcol);
   font-family:'Fraunces';font-style:italic;
   font-variation-settings:'opsz' 14,'wght' 340,'WONK' 1,'SOFT' 20;
@@ -358,7 +358,7 @@ body{
   transition:opacity 1.1s var(--ease) .34s,transform 1.2s var(--ease) .34s;
 }
 .in .chap__marg{opacity:.82;transform:none}
-.leaf--apoc .chap__marg,.leaf--hon .chap__marg{top:clamp(9rem,22vh,15rem)}
+.leaf--apoc .chap__marg,.leaf--hon .chap__marg{top:clamp(5.5rem,12vh,8.5rem)}
 .chap__marg span{
   display:block;width:1.6rem;height:1px;background:var(--rust);
   margin-bottom:.85rem;opacity:.5;
@@ -375,7 +375,7 @@ body{
 /* leaf foot — the apparatus that stops the vellum going dead at the bottom */
 .leaf__foot{
   display:flex;align-items:center;gap:1.4rem;
-  margin-top:clamp(2.6rem,6vh,4.4rem);
+  margin-top:clamp(1.6rem,3.5vh,2.6rem);
   opacity:0;transform:translateY(1rem);
   transition:opacity .9s var(--ease) .3s,transform 1s var(--ease) .3s;
 }
@@ -391,7 +391,7 @@ body{
 .leaf__folio sup{font-size:.8em;letter-spacing:0;color:var(--rust)}
 
 /* rhythm: alternate leaves breathe differently — never a uniform stack */
-.leaf--chap:nth-child(even){padding-top:clamp(4.5rem,12vh,9rem)}
+.leaf--chap:nth-child(even){padding-top:clamp(3rem,7vh,5rem)}
 .leaf--chap:nth-child(even) .chap__title{padding-left:clamp(0rem,3.5vw,3.4rem)}
 .leaf--chap:nth-child(even) .chap__meta{padding-left:clamp(0rem,3.5vw,3.4rem)}
 
@@ -431,7 +431,7 @@ body{
 }
 
 /* ── COLOPHON ───────────────────────────────────────────── */
-.leaf--colo{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.leaf--colo{display:flex;flex-direction:column;justify-content:center;padding-bottom:clamp(3rem,8vh,5.5rem)}
 .colo__mark{
   font-family:'Fraunces';font-weight:400;
   font-variation-settings:'opsz' 144,'wght' 300,'WONK' 1,'SOFT' 24;
@@ -568,3 +568,7 @@ html.tr-open{overflow:hidden}
 @media (min-width:1241px){
   .leaf:has(> .chap__marg) > :not(.chap__marg):not(.chap__num):not(.leaf__foot){max-width:min(var(--measure),calc(100% - var(--margcol) - 2.4rem))}
 }
+
+/* a closing rule shouldn't add its own space on top of the leaf's padding */
+.leaf > .hair:last-child,.leaf > .hair:has(+ .chap__marg:last-child){margin-bottom:0}
+.leaf > .chap__marg:last-child{margin-bottom:0}
