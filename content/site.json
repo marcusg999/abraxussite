@@ -7,6 +7,8 @@
     "super": "Being the register of the house of",
     "name": "Abraxas",
     "name2": "Productions",
+    "logo": true,
+    "_logoNote": "Shows Brandon’s logo at the top and in the colophon. Untick to use the two name lines above as plain type instead.",
     "roles": "Brandon Auman · Showrunner · Writer · Executive Producer",
     "imprint": "Genre film and television, from development through production.\nSaturn Award winner. Emmy nominee, thrice over.",
     "rubric": "Abraxas Productions · Incorporated",
