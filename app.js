@@ -190,10 +190,7 @@ scene.environment = buildEnvironment();
 scene.environmentIntensity = 0.9;
 
 const loader = new THREE.TextureLoader();
-const sealTex = loader.load('assets/seal-logo.webp', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; });
-// the cap's UVs lie a quarter-turn off: start the emblem upright
-sealTex.center.set(0.5, 0.5);
-sealTex.rotation = Math.PI / 2;
+const sealTex = loader.load('assets/seal.webp', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; });
 
 /* — the seal: three independently keyed bodies — */
 const seal = new THREE.Group();
