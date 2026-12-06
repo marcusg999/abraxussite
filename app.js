@@ -307,8 +307,10 @@ function resize(){
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
-  // keep the seal framed on tall/narrow panes
-  camera.position.z = w / h < 1 ? 6.9 : 5.4;
+  // keep the seal framed on tall/narrow panes: on a phone the pane is the
+  // whole screen, so frame by width rather than height
+  const aspect = w / h;
+  camera.position.z = aspect >= 1 ? 5.4 : aspect > 0.85 ? 6.9 : 6.2 / Math.max(aspect, 0.38);
   camera.updateProjectionMatrix();
 }
 addEventListener('resize', resize);
@@ -326,9 +328,16 @@ addEventListener('pointermove', e => {
   mouse.ty = (e.clientY / innerHeight - 0.5) * 2;
 }, { passive:true });
 
+const narrowMQ = matchMedia('(max-width: 1000px)');
+let lastM = -1;
 function readScroll(){
   const max = document.documentElement.scrollHeight - innerHeight;
   targetProgress = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+  // phones: how far the leaf has slid over the seal's window (0 → 1)
+  if (narrowMQ.matches){
+    const m = Math.min(1, Math.max(0, scrollY / (innerHeight * 0.46)));
+    if (Math.abs(m - lastM) > 0.002){ document.documentElement.style.setProperty('--m', m.toFixed(3)); lastM = m; }
+  }
 }
 addEventListener('scroll', readScroll, { passive:true });
 readScroll();
