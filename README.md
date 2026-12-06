@@ -55,6 +55,20 @@ modules, servable from any static host.
    per-leaf staged reveals. Each chapter throws its own plate onto the wall
    behind the seal, feathered so it reads as projected rather than pasted.
 
+## The logo
+
+Brandon's mark is traced to vectors (`assets/logo/`), so it has no background and
+stays sharp at any size. It appears in two places:
+
+- **Opening page:** the full lockup. The oval ring is engraved round in one sweep,
+  the Greek inscription is rubricated letter by letter, the figure inks in, and
+  ABRAXAS / PRODUCTIONS is set one letter at a time. At rest a sheen passes over
+  the gold, and on a desktop the seal leans toward the pointer.
+- **Colophon:** a smaller impression with the same reveal.
+
+To use the two name lines as plain type instead, untick **Logo** in the editor's
+*Book copy*. Reduced-motion visitors see the mark at rest straight away.
+
 ## Editing (no code)
 
 Open **`admin/`** on the live site and sign in with email and password. It has two tabs:
@@ -102,7 +116,9 @@ lib/              trailer player, safe markdown
 admin/            the editor and its encrypted vault
 assets/
   frames/         chapter plates (WebP)
-  seal.webp       the Abraxas seal — albedo + bump map for the 3D disc
+  logo/           Brandon's mark, vectorised: emblem.svg + wordmark.svg
+  seal.webp       the turning 3D seal — albedo + bump map for the disc
+  icon.png, og.jpg  browser icon and link-preview image, from the mark
   vellum.webp     the leaf texture
   fonts/          self-hosted Fraunces + Archivo variable subsets
   uploads/        files uploaded from the editor
