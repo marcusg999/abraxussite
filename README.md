@@ -69,6 +69,13 @@ stays sharp at any size. It appears in two places:
 To use the two name lines as plain type instead, untick **Logo** in the editor's
 *Book copy*. Reduced-motion visitors see the mark at rest straight away.
 
+## On phones
+
+Below 1000 px wide, the reading table stays fixed behind the page and the vellum
+is a translucent sheet (`--vellum-opacity`, 0.74), so the turning seal shows
+through the text as you scroll. The seal starts in the top window and glides to
+the centre as the leaf slides over it.
+
 ## Editing (no code)
 
 Open **`admin/`** on the live site and sign in with email and password. It has two tabs:

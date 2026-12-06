@@ -619,6 +619,29 @@ html.tr-open{overflow:hidden}
   .lockup *{animation:none!important}
 }
 
+
+/* ── PHONES & TABLETS: the vellum is thin enough to see the seal through ──
+   The reading table stays fixed behind the page; the leaf scrolls over it
+   as a translucent sheet, so the disc keeps turning under the text. */
+@media (max-width:1000px){
+  .plate{position:fixed;top:0;left:0;width:100%;height:100lvh}
+  /* until the leaf arrives the seal sits in the top window, then glides to centre */
+  #gl{transform:translateY(calc(-26lvh * (1 - var(--m, 0))));will-change:transform}
+  .plate__apparatus{inset:0 0 auto 0;height:46svh}
+  .codex{margin-top:46svh;background:none;isolation:isolate}
+  .codex::after{
+    content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+    /* a shade lighter than the desktop vellum, so the thin sheet doesn't go grey over the dark table */
+    background-color:#F8EEDB;
+    background-image:
+      linear-gradient(180deg,rgba(120,84,40,.08),transparent 8%,transparent 92%,rgba(120,84,40,.10)),
+      url('assets/vellum.webp');
+    background-size:auto,1180px;background-blend-mode:multiply,normal;
+    opacity:var(--vellum-opacity,.74);
+  }
+  .plate__apparatus{opacity:max(0, 1 - var(--m, 0) * 3)}
+}
+
 /* keep the reading column clear of the margin glosses on mid-width screens */
 @media (min-width:1241px){
   .leaf:has(> .chap__marg) > :not(.chap__marg):not(.chap__num):not(.leaf__foot){max-width:min(var(--measure),calc(100% - var(--margcol) - 2.4rem))}
