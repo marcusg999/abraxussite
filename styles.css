@@ -564,6 +564,61 @@ html.tr-open{overflow:hidden}
   .strike{display:none}
 }
 
+
+/* ════════ BRANDON'S MARK ════════
+   The emblem is engraved (its ring sweeps round like a burin, the
+   inscription is rubricated letter by letter), the figure inks in,
+   then the wordmark is set one letter at a time. At rest the gold
+   catches a passing sheen, and on a desk the seal leans toward the
+   pointer. */
+.front__logo{margin:0 0 1.6rem;line-height:0;container-type:inline-size;width:100%}
+.lockup{--h:min(12.5rem,30cqi);--d:1.65s;display:flex;align-items:center;gap:calc(var(--h) * .1)}
+@supports not (width:1cqi){.lockup{--h:clamp(6rem,14vw,12.5rem)}}
+.lockup__emblem{flex:none;height:var(--h);aspect-ratio:385.2/479.9;perspective:700px}
+.lockup__float{display:block;height:100%;transform:rotateY(var(--tx,0deg)) rotateX(var(--ty,0deg));
+  transition:transform .6s var(--ease);transform-style:preserve-3d}
+.lockup .emblem{display:block;height:100%;width:auto;overflow:visible;
+  filter:drop-shadow(0 6px 14px rgba(60,38,10,.22))}
+.lockup__word{flex:0 1 auto;min-width:0;line-height:0}
+.lockup .wordmark{display:block;height:calc(var(--h) * .53);width:auto;max-width:100%;color:var(--ink);overflow:visible}
+
+.emblem .g0{stop-color:#D9A441}.emblem .g1{stop-color:#A97A26}.emblem .g2{stop-color:#5E3F12}
+.emblem .em-script{fill:var(--rust)}
+.emblem .em-sheen{mix-blend-mode:soft-light;pointer-events:none}
+
+/* resting (pre-reveal) states */
+.lockup .em-sweep{stroke-dasharray:1;stroke-dashoffset:1}
+.lockup .em-script path{opacity:0;transform:scale(.4);transform-box:fill-box;transform-origin:center}
+.lockup .em-figure{opacity:0;filter:blur(5px)}
+.lockup .em-sheen{opacity:0}
+.lockup .wordmark path{opacity:0;transform:translateY(38%);transform-box:fill-box;filter:blur(4px)}
+
+/* the reveal, once the leaf is in */
+.in .lockup .em-sweep{animation:emSweep 1.7s cubic-bezier(.55,.1,.25,1) var(--d) forwards}
+.in .lockup .em-script path{animation:emGlyph .7s var(--ease) calc(var(--d) + .35s + var(--i) * 48ms) forwards}
+.in .lockup .em-figure{animation:emInk 1.6s var(--ease) calc(var(--d) + .7s) forwards}
+.in .lockup .em-sheen{animation:fadeOn 1s ease calc(var(--d) + 2.2s) forwards}
+.in .lockup .wordmark path{animation:wmSet .9s var(--ease) calc(var(--d) + .45s + var(--i) * 55ms) forwards}
+.in .front__logo .lockup__float{animation:emFloat 7s ease-in-out calc(var(--d) + 3s) infinite}
+@keyframes emSweep{to{stroke-dashoffset:0}}
+@keyframes emGlyph{to{opacity:1;transform:none}}
+@keyframes emInk{to{opacity:1;filter:blur(0)}}
+@keyframes wmSet{to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes fadeOn{to{opacity:1}}
+@keyframes emFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+
+/* the colophon carries a smaller impression of the same mark */
+.colo__logo{margin:0 0 1.4rem;line-height:0;container-type:inline-size;width:100%}
+.lockup--small{--h:min(7rem,19cqi);--d:.15s}
+@supports not (width:1cqi){.lockup--small{--h:clamp(4.2rem,8vw,7rem)}}
+
+@media (prefers-reduced-motion:reduce){
+  .lockup .em-sweep{stroke-dashoffset:0}
+  .lockup .em-script path,.lockup .em-figure,.lockup .wordmark path{opacity:1;transform:none;filter:none}
+  .lockup .em-sheen{display:none}
+  .lockup *{animation:none!important}
+}
+
 /* keep the reading column clear of the margin glosses on mid-width screens */
 @media (min-width:1241px){
   .leaf:has(> .chap__marg) > :not(.chap__marg):not(.chap__num):not(.leaf__foot){max-width:min(var(--measure),calc(100% - var(--margcol) - 2.4rem))}

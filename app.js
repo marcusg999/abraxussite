@@ -11,7 +11,9 @@ import { esc, inline, loadContent } from './lib/md.js';
 import { openTrailer, trailerControl } from './lib/trailer.js';
 
 /* ── THE REGISTER: every word comes from content/*.json (editable at admin/) ── */
-const [SITE, SLATE] = await Promise.all([loadContent('site'), loadContent('slate')]);
+const svgText = u => fetch(u).then(r => r.ok ? r.text() : '').catch(() => '');
+const [SITE, SLATE, EMBLEM, WORDMARK] = await Promise.all([loadContent('site'), loadContent('slate'),
+  svgText('assets/logo/emblem.svg'), svgText('assets/logo/wordmark.svg')]);
 const ROMAN = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV'];
 const CHAPTERS = (SLATE.projects || []).filter(p => p.published).map((p, i) => ({
   ...p, _key: String(i), roman: ROMAN[i] || String(i + 1), slug: p.plate || ''
@@ -34,14 +36,25 @@ const listLeaf = (L, chap) => `
   </section>`;
 const END = CHAPTERS.length + 1;
 
+/* Brandon's mark: the emblem and the wordmark, inlined so they can be
+   coloured and animated (the ring is engraved, the letters are inked in) */
+const HAS_LOGO = !!(EMBLEM && WORDMARK);
+const lockup = (id, cls = '') => `<span class="lockup ${cls}">
+    <span class="lockup__emblem"><span class="lockup__float">${EMBLEM.replace(/__ID__/g, id)}</span></span>
+    <span class="lockup__word">${WORDMARK}</span>
+  </span>`;
+const brandName = `${F.name || ''} ${F.name2 || ''}`.trim();
+
 document.getElementById('codex').innerHTML = `
   <section class="leaf leaf--front" data-chapter="0">
     <div class="front__orn" aria-hidden="true">${orn}</div>
     <p class="front__super">${esc(F.super)}</p>
-    <h1 class="front__name">
+    ${HAS_LOGO && F.logo !== false
+      ? `<h1 class="front__logo" aria-label="${esc(brandName)}">${lockup('fl')}</h1>`
+      : `<h1 class="front__name">
       <span class="ink" data-ink>${esc(F.name)}</span>
       <span class="ink" data-ink>${esc(F.name2)}</span>
-    </h1>
+    </h1>`}
     <p class="front__roles">${esc(F.roles).replace(/ · /g, ' <i>·</i> ')}</p>
     <div class="front__rule" aria-hidden="true"></div>
     <p class="front__imprint">${lines(F.imprint)}</p>
@@ -96,8 +109,10 @@ document.getElementById('codex').innerHTML = `
 
   <section class="leaf leaf--colo" data-chapter="${END}">
     <p class="marg">${esc(CO.label)}</p>
-    <h2 class="colo__mark"><span class="ink" data-ink>${esc(CO.mark)}</span></h2>
-    <p class="colo__sub">${esc(CO.sub)}</p>
+    ${HAS_LOGO && F.logo !== false
+      ? `<h2 class="colo__logo" aria-label="${esc(`${CO.mark || ''} ${CO.sub || ''}`.trim())}">${lockup('cl', 'lockup--small')}</h2>`
+      : `<h2 class="colo__mark"><span class="ink" data-ink>${esc(CO.mark)}</span></h2>
+    <p class="colo__sub">${esc(CO.sub)}</p>`}
     <div class="hair hair--short" aria-hidden="true"></div>
     <p class="body body--sm">${inline(CO.body)}</p>
     <ul class="colo__links">
@@ -175,7 +190,10 @@ scene.environment = buildEnvironment();
 scene.environmentIntensity = 0.9;
 
 const loader = new THREE.TextureLoader();
-const sealTex = loader.load('assets/seal.webp', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; });
+const sealTex = loader.load('assets/seal-logo.webp', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; });
+// the cap's UVs lie a quarter-turn off: start the emblem upright
+sealTex.center.set(0.5, 0.5);
+sealTex.rotation = Math.PI / 2;
 
 /* — the seal: three independently keyed bodies — */
 const seal = new THREE.Group();
@@ -301,6 +319,7 @@ resize();
 
 /* ── THE SCRUBBED TIMELINE ────────────────────────────────── */
 let progress = 0, targetProgress = 0;
+const frontLogo = matchMedia('(hover: hover)').matches && !reduced ? document.querySelector('.front__logo') : null;
 let lampTarget = 0, emberTarget = 0, ignition = 0;
 const mouse = { x:0, y:0, tx:0, ty:0 };
 const meter = document.getElementById('meterFill');
@@ -379,6 +398,10 @@ function tick(time){
   camera.lookAt(0, progress * 0.12, 0);
 
   if (meter) meter.style.width = (progress * 100).toFixed(2) + '%';
+  if (frontLogo){
+    frontLogo.style.setProperty('--tx', (mouse.x * 9).toFixed(2) + 'deg');
+    frontLogo.style.setProperty('--ty', (-mouse.y * 7).toFixed(2) + 'deg');
+  }
 
   renderer.render(scene, camera);
   requestAnimationFrame(tick);
@@ -444,6 +467,7 @@ function unseal(){
 }
 
 if (reduced) {
+  document.querySelectorAll('.emblem').forEach(svg => svg.pauseAnimations?.());
   document.body.classList.add('unsealed');
   document.querySelectorAll('.leaf').forEach(el => el.classList.add('in'));
   lampTarget = 46; emberTarget = 28; ignition = 1;
