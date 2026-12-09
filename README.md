@@ -76,8 +76,8 @@ stars stream past, and nebulae (rose, teal, amber) and two galaxies swell out of
 the dark and slide by, with the Milky Way far off. A slow drift keeps it moving
 at rest. Reduced-motion visitors get it still, moving only with the scroll. The
 artwork is in `assets/cosmos/`, photographed on black and blended in, so it has
-no edges. The chapter stills now show as a faint projection over it
-(`PLATE_MAX` in `app.js`).
+no edges.
+Only space shows behind the seal; the chapter pictures appear on the page itself.
 
 ## On phones
 
