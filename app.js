@@ -144,14 +144,14 @@ const canvas = document.getElementById('gl');
 const pane   = document.getElementById('plate');
 
 const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:false, powerPreference:'high-performance' });
-renderer.setClearColor(0x0A0705, 1);
+renderer.setClearColor(0x05040A, 1);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.42;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
 const scene  = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0x0A0705, 0.052);
-const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 80);
+scene.fog = new THREE.FogExp2(0x05040A, 0.052);
+const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 700);
 camera.position.set(0, 0, 5.4);
 
 /* — the room the gold is standing in —
@@ -249,6 +249,123 @@ const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
 }));
 scene.add(dust);
 
+/* — THE PASSAGE: behind the seal, a flight through deep space —
+   Scrolling carries you forward: stars stream past, nebulae swell and
+   slide by, galaxies wheel overhead, the Milky Way hangs far off. A slow
+   drift keeps it moving even at rest. Nothing here takes fog or tone
+   mapping, so the colours stay as photographed. */
+const COSMOS_LEN = 420;                       // length of one lap of the tunnel
+const TRAVEL = 340;                           // how far a full page of scrolling flies you
+const small = matchMedia('(max-width: 1000px)').matches;
+const cosmos = new THREE.Group();
+scene.add(cosmos);
+
+// stars: a long tube of points, wrapped endlessly in the vertex shader
+const STARS = small ? 2600 : 5200;
+const sPos = new Float32Array(STARS * 3), sSize = new Float32Array(STARS), sTint = new Float32Array(STARS * 3), sSeed = new Float32Array(STARS);
+const TINTS = [[1, .93, .82], [1, .82, .62], [.78, .86, 1], [1, 1, 1], [1, .7, .55]];
+for (let i = 0; i < STARS; i++){
+  const a = Math.random() * Math.PI * 2, r = 3 + Math.pow(Math.random(), .6) * 70;   // keep a clear lane round the seal
+  sPos[i*3] = Math.cos(a) * r; sPos[i*3+1] = Math.sin(a) * r * .7; sPos[i*3+2] = Math.random() * COSMOS_LEN;
+  sSize[i] = Math.random() < .04 ? 2.6 + Math.random() * 2 : .7 + Math.random() * 1.3;
+  const c = TINTS[(Math.random() * TINTS.length) | 0]; sTint.set(c, i * 3);
+  sSeed[i] = Math.random() * 6.28;
+}
+const starGeo = new THREE.BufferGeometry();
+starGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
+starGeo.setAttribute('aSize', new THREE.BufferAttribute(sSize, 1));
+starGeo.setAttribute('aTint', new THREE.BufferAttribute(sTint, 3));
+starGeo.setAttribute('aSeed', new THREE.BufferAttribute(sSeed, 1));
+const starMat = new THREE.ShaderMaterial({
+  transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, fog:false, toneMapped:false,
+  uniforms:{ uTravel:{ value:0 }, uCamZ:{ value:5.4 }, uLen:{ value:COSMOS_LEN }, uTime:{ value:0 },
+             uPx:{ value:Math.min(devicePixelRatio, 1.75) }, uSpeed:{ value:0 } },
+  vertexShader:`
+    attribute float aSize; attribute vec3 aTint; attribute float aSeed;
+    uniform float uTravel, uCamZ, uLen, uTime, uPx, uSpeed;
+    varying vec3 vTint; varying float vA;
+    void main(){
+      vec3 p = position;
+      float z = mod(p.z + uTravel, uLen);            // 0 = far end, uLen = at the camera
+      p.z = uCamZ + 1.0 - uLen + z;
+      vec4 mv = modelViewMatrix * vec4(p, 1.0);
+      float d = -mv.z;
+      float near = smoothstep(0.5, 6.0, d), far = 1.0 - smoothstep(uLen * 0.72, uLen * 0.98, d);
+      float tw = 0.75 + 0.25 * sin(uTime * 2.2 + aSeed * 7.0);
+      vA = near * far * tw;
+      vTint = aTint;
+      gl_PointSize = clamp(aSize * uPx * (34.0 / d) * (1.0 + uSpeed * 1.6), 0.0, 9.0 * uPx);
+      gl_Position = projectionMatrix * mv;
+    }`,
+  fragmentShader:`
+    varying vec3 vTint; varying float vA;
+    void main(){
+      vec2 c = gl_PointCoord - 0.5; float r = length(c);
+      float core = smoothstep(0.5, 0.0, r); core *= core;
+      gl_FragColor = vec4(vTint * core * vA * 1.35, core * vA);
+    }`
+});
+const stars = new THREE.Points(starGeo, starMat);
+stars.frustumCulled = false;
+cosmos.add(stars);
+
+// nebulae, galaxies and the far Milky Way: photographed on black, laid in additively
+const cosmosTex = name => {
+  const t = new THREE.TextureLoader().load(`assets/cosmos/${name}.webp`);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+};
+const DEEP = [
+  { tex:'nebula-rose',   at: 30,  x:-26, y: 10, size:95, sprite:true,  o:.85 },
+  { tex:'galaxy-spiral', at: 95,  x: 34, y:-14, size:46, sprite:false, o:.9, rx:.9,  rz:.4 },
+  { tex:'nebula-teal',   at:150,  x: 22, y: 18, size:110, sprite:true, o:.8 },
+  { tex:'galaxy-barred', at:215,  x:-30, y:-20, size:40, sprite:false, o:.85, rx:-.6, rz:-.9 },
+  { tex:'nebula-amber',  at:270,  x:-14, y:-26, size:105, sprite:true, o:.8 },
+  { tex:'nebula-rose',   at:330,  x: 30, y: 22, size:80, sprite:true,  o:.7 },
+  { tex:'galaxy-spiral', at:385,  x:-38, y: 24, size:34, sprite:false, o:.8, rx:-1.1, rz:1.4 },
+];
+const texCacheC = {};
+const deepObjs = DEEP.map(d => {
+  const map = texCacheC[d.tex] ||= cosmosTex(d.tex);
+  const mat = new (d.sprite ? THREE.SpriteMaterial : THREE.MeshBasicMaterial)({
+    map, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, fog:false, toneMapped:false, opacity:0,
+    ...(d.sprite ? {} : { side:THREE.DoubleSide })
+  });
+  const o = d.sprite ? new THREE.Sprite(mat) : new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
+  o.scale.set(d.size, d.size, 1);
+  if (!d.sprite) o.rotation.set(d.rx, 0, d.rz);
+  o.userData = d;
+  cosmos.add(o);
+  return o;
+});
+const milky = new THREE.Mesh(new THREE.PlaneGeometry(1300, 650), new THREE.MeshBasicMaterial({
+  map:cosmosTex('milkyway'), transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
+  fog:false, toneMapped:false, opacity:.55 }));
+milky.rotation.z = -0.32;
+cosmos.add(milky);
+
+let lastProgress = 0;
+function flyCosmos(t){
+  const travel = progress * TRAVEL + (reduced ? 0 : t * 0.9);
+  const speed = Math.min(1, Math.abs(progress - lastProgress) * 120);
+  lastProgress = progress;
+  const camZ = camera.position.z;
+  starMat.uniforms.uTravel.value = travel;
+  starMat.uniforms.uCamZ.value = camZ;
+  starMat.uniforms.uTime.value = t;
+  starMat.uniforms.uSpeed.value = lerp(starMat.uniforms.uSpeed.value, speed, 0.1);
+  deepObjs.forEach(o => {
+    const d = o.userData;
+    const z = ((d.at + travel) % COSMOS_LEN + COSMOS_LEN) % COSMOS_LEN;   // 0 far → LEN at the camera
+    const ahead = COSMOS_LEN - z + 1;                                     // distance in front of the camera
+    o.position.set(d.x, d.y, camZ + 1 - ahead);
+    // swell in from the dark, then slip past before reaching the lens
+    o.material.opacity = d.o * THREE.MathUtils.smoothstep(ahead, 10, 48) * (1 - THREE.MathUtils.smoothstep(ahead, COSMOS_LEN * .7, COSMOS_LEN * .95));
+    if (!d.sprite) o.rotation.z = d.rz + t * 0.02;
+  });
+  milky.position.set(-40 + progress * 80, 30 - progress * 50, camZ - 560);
+}
+
 /* — the tipped-in plate, thrown on the wall behind like lantern-light.
      A feathered alpha mask dissolves its edges into the dark so it reads
      as projected, not pasted. — */
@@ -266,6 +383,7 @@ function featherMask(){
 }
 const mask = featherMask();
 
+const PLATE_MAX = 0.34;                      // the chapter stills are a faint projection over the passage
 const plateGeo = new THREE.PlaneGeometry(9.2, 5.17);
 const mkPlate = () => {
   const m = new THREE.Mesh(plateGeo, new THREE.MeshBasicMaterial({
@@ -394,14 +512,16 @@ function tick(time){
 
   // plate cross-fade
   plateFade = lerp(plateFade, 1, 0.045);
-  frontPlate.material.opacity = frontPlate.material.map ? plateFade : 0;
-  backPlate.material.opacity  = backPlate.material.map ? (1 - plateFade) : 0;
+  frontPlate.material.opacity = frontPlate.material.map ? plateFade * PLATE_MAX : 0;
+  backPlate.material.opacity  = backPlate.material.map ? (1 - plateFade) * PLATE_MAX : 0;
   frontPlate.position.z = lerp(frontPlate.position.z, -2.55 + progress * 0.5, 0.05);
 
   // camera dolly + parallax
   camera.position.x = lerp(camera.position.x, mouse.x * 0.34, 0.045);
   camera.position.y = lerp(camera.position.y, -mouse.y * 0.22 + progress * 0.3, 0.045);
   camera.lookAt(0, progress * 0.12, 0);
+
+  flyCosmos(t);
 
   if (meter) meter.style.width = (progress * 100).toFixed(2) + '%';
   if (frontLogo){

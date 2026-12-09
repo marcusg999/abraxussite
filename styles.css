@@ -96,7 +96,7 @@ body{
 /* ── LEFT PANE : the reading table (FIXED) ──────────────── */
 .plate{
   position:fixed;top:0;left:0;width:var(--pane);height:100svh;z-index:1;
-  background:#0A0705;overflow:hidden;
+  background:#05040A;overflow:hidden;
 }
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 
@@ -637,7 +637,7 @@ html.tr-open{overflow:hidden}
       linear-gradient(180deg,rgba(120,84,40,.08),transparent 8%,transparent 92%,rgba(120,84,40,.10)),
       url('assets/vellum.webp');
     background-size:auto,1180px;background-blend-mode:multiply,normal;
-    opacity:var(--vellum-opacity,.74);
+    opacity:var(--vellum-opacity,.66);
   }
   .plate__apparatus{opacity:max(0, 1 - var(--m, 0) * 3)}
 }
