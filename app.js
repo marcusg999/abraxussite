@@ -366,48 +366,6 @@ function flyCosmos(t){
   milky.position.set(-40 + progress * 80, 30 - progress * 50, camZ - 560);
 }
 
-/* — the tipped-in plate, thrown on the wall behind like lantern-light.
-     A feathered alpha mask dissolves its edges into the dark so it reads
-     as projected, not pasted. — */
-function featherMask(){
-  const c = document.createElement('canvas');
-  c.width = c.height = 256;
-  const g = c.getContext('2d');
-  const r = g.createRadialGradient(128, 118, 20, 128, 128, 132);
-  r.addColorStop(0.00, '#ffffff');
-  r.addColorStop(0.52, '#d8d8d8');
-  r.addColorStop(0.80, '#4a4a4a');
-  r.addColorStop(1.00, '#000000');
-  g.fillStyle = r; g.fillRect(0, 0, 256, 256);
-  return new THREE.CanvasTexture(c);
-}
-const mask = featherMask();
-
-const PLATE_MAX = 0.34;                      // the chapter stills are a faint projection over the passage
-const plateGeo = new THREE.PlaneGeometry(9.2, 5.17);
-const mkPlate = () => {
-  const m = new THREE.Mesh(plateGeo, new THREE.MeshBasicMaterial({
-    transparent:true, opacity:0, depthWrite:false,
-    color:0xFFFFFF, alphaMap:mask, fog:false
-  }));
-  m.position.set(0.55, 0.55, -2.55);
-  m.rotation.set(0, -0.11, 0.014);
-  scene.add(m);
-  return m;
-};
-const plateA = mkPlate(), plateB = mkPlate();
-let frontPlate = plateA, backPlate = plateB, plateFade = 1;
-
-const texCache = new Map();
-function plateTexture(slug){
-  if (!texCache.has(slug)) {
-    const t = loader.load(slug);
-    t.colorSpace = THREE.SRGBColorSpace;
-    texCache.set(slug, t);
-  }
-  return texCache.get(slug);
-}
-
 /* — light: one lamp, one ember, almost nothing else — */
 scene.add(new THREE.AmbientLight(0x4A3218, 0.7));
 const lamp = new THREE.PointLight(0xFFD9A0, 0, 30, 2);
@@ -510,12 +468,6 @@ function tick(time){
   lamp.intensity  = lerp(lamp.intensity, lampTarget * ignition * (1 + Math.sin(t * 1.7) * 0.03), 0.05);
   ember.intensity = lerp(ember.intensity, emberTarget * ignition, 0.04);
 
-  // plate cross-fade
-  plateFade = lerp(plateFade, 1, 0.045);
-  frontPlate.material.opacity = frontPlate.material.map ? plateFade * PLATE_MAX : 0;
-  backPlate.material.opacity  = backPlate.material.map ? (1 - plateFade) * PLATE_MAX : 0;
-  frontPlate.position.z = lerp(frontPlate.position.z, -2.55 + progress * 0.5, 0.05);
-
   // camera dolly + parallax
   camera.position.x = lerp(camera.position.x, mouse.x * 0.34, 0.045);
   camera.position.y = lerp(camera.position.y, -mouse.y * 0.22 + progress * 0.3, 0.045);
@@ -561,15 +513,6 @@ function setChapter(idx){
   key = KEYS[idx - 1];
   lampTarget = 40 + (idx % 3) * 7;
   emberTarget = 22 + (idx % 4) * 7;
-
-  // swap the tipped-in plate
-  if (!c.slug) return;
-  const tex = plateTexture(c.slug);
-  [frontPlate, backPlate] = [backPlate, frontPlate];
-  frontPlate.material.map = tex;
-  frontPlate.material.color.set(0xEFDCBB);
-  frontPlate.material.needsUpdate = true;
-  plateFade = 0;
 }
 
 const io = new IntersectionObserver(entries => {
@@ -598,8 +541,6 @@ if (reduced) {
   document.querySelectorAll('.leaf').forEach(el => el.classList.add('in'));
   lampTarget = 46; emberTarget = 28; ignition = 1;
   lamp.intensity = 46; ember.intensity = 28;
-  if (CHAPTERS[0]?.slug) frontPlate.material.map = plateTexture(CHAPTERS[0].slug);
-  frontPlate.material.color.set(0xEFDCBB);
 } else {
   // the lamp comes up as soon as there is a frame to show it in
   requestAnimationFrame(() => requestAnimationFrame(unseal));
