@@ -85,7 +85,7 @@ Only space shows behind the seal; the chapter pictures appear on the page itself
 ## On phones
 
 Below 1000 px wide, the reading table stays fixed behind the page and the vellum
-is a translucent sheet (`--vellum-opacity`, 0.59), so the turning seal shows
+is a translucent sheet (`--vellum-opacity`, 0.85), so the turning seal shows
 through the text as you scroll. The seal starts in the top window and glides to
 the centre as the leaf slides over it.
 

@@ -662,7 +662,7 @@ html.tr-open{overflow:hidden}
       linear-gradient(180deg,rgba(120,84,40,.08),transparent 8%,transparent 92%,rgba(120,84,40,.10)),
       url('assets/vellum.webp');
     background-size:auto,1180px;background-blend-mode:multiply,normal;
-    opacity:var(--vellum-opacity,.59);
+    opacity:var(--vellum-opacity,.85);
   }
   .plate__apparatus{opacity:max(0, 1 - var(--m, 0) * 3)}
 }
