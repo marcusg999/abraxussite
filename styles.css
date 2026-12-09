@@ -667,6 +667,20 @@ html.tr-open{overflow:hidden}
   .plate__apparatus{opacity:max(0, 1 - var(--m, 0) * 3)}
 }
 
+
+/* phones: the vellum is thin, so the small print is set darker and given a
+   faint paper halo to keep it legible over the passage behind */
+@media (max-width:1000px){
+  .codex{--ink-soft:#46361F;--ink-mid:#2E2316;--rust:#8C2A10;--gold:#74510F}
+  .codex .marg,.codex .front__super,.codex .front__scroll,.codex .chap__years,.codex .chap__index i,
+  .codex .chap__index em,.codex .chap__note,.codex .chap__marg,.codex .leaf__folio,.codex .apoc span,
+  .codex .hon i,.codex .colo__links a span,.codex .colo__links a em,.codex .colo__end,.codex .front__roles{
+    font-weight:600;
+    text-shadow:0 0 3px rgba(248,238,219,.95),0 0 10px rgba(248,238,219,.75);
+  }
+  .codex .in .chap__marg,.codex .chap__marg.in{opacity:1}
+}
+
 /* keep the reading column clear of the margin glosses on mid-width screens */
 @media (min-width:1241px){
   .leaf:has(> .chap__marg) > :not(.chap__marg):not(.chap__num):not(.leaf__foot){max-width:min(var(--measure),calc(100% - var(--margcol) - 2.4rem))}
