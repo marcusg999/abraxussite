@@ -1,4 +1,5 @@
 # Plain static site: no build step, publish the repository root.
+# (each merge to main should trigger a fresh production deploy)
 [build]
   publish = "."
   command = ""
