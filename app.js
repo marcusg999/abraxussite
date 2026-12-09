@@ -315,6 +315,8 @@ const cosmosTex = name => {
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
 };
+// the nebulae sit 40% under full strength, so their colour doesn't fight the gold seal
+const NEBULA_LEVEL = 0.6;
 const DEEP = [
   { tex:'nebula-rose',   at: 30,  x:-26, y: 10, size:95, sprite:true,  o:.85 },
   { tex:'galaxy-spiral', at: 95,  x: 34, y:-14, size:46, sprite:false, o:.9, rx:.9,  rz:.4 },
@@ -360,7 +362,7 @@ function flyCosmos(t){
     const ahead = COSMOS_LEN - z + 1;                                     // distance in front of the camera
     o.position.set(d.x, d.y, camZ + 1 - ahead);
     // swell in from the dark, then slip past before reaching the lens
-    o.material.opacity = d.o * THREE.MathUtils.smoothstep(ahead, 10, 48) * (1 - THREE.MathUtils.smoothstep(ahead, COSMOS_LEN * .7, COSMOS_LEN * .95));
+    o.material.opacity = d.o * (d.tex.startsWith('nebula') ? NEBULA_LEVEL : 1) * THREE.MathUtils.smoothstep(ahead, 10, 48) * (1 - THREE.MathUtils.smoothstep(ahead, COSMOS_LEN * .7, COSMOS_LEN * .95));
     if (!d.sprite) o.rotation.z = d.rz + t * 0.02;
   });
   milky.position.set(-40 + progress * 80, 30 - progress * 50, camZ - 560);
