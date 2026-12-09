@@ -48,7 +48,7 @@ const brandName = `${F.name || ''} ${F.name2 || ''}`.trim();
 document.getElementById('codex').innerHTML = `
   <section class="leaf leaf--front" data-chapter="0">
     <div class="front__orn" aria-hidden="true">${orn}</div>
-    <p class="front__super">${esc(F.super)}</p>
+    ${F.super ? `<p class="front__super">${esc(F.super)}</p>` : ''}
     ${HAS_LOGO && F.logo !== false
       ? `<h1 class="front__logo" aria-label="${esc(brandName)}">${lockup('fl')}</h1>`
       : `<h1 class="front__name">

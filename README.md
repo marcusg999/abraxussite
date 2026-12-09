@@ -60,7 +60,9 @@ modules, servable from any static host.
 Brandon's mark is traced to vectors (`assets/logo/`), so it has no background and
 stays sharp at any size. It appears in two places:
 
-- **Opening page:** the full lockup. The oval ring is engraved round in one sweep,
+- **Opening page:** the full lockup at 125%, centred between the ornament above and
+  the roles line below. On narrower desks and phones the emblem stands above the
+  wordmark, so it never has to shrink. The oval ring is engraved round in one sweep,
   the Greek inscription is rubricated letter by letter, the figure inks in, and
   ABRAXAS / PRODUCTIONS is set one letter at a time. At rest a sheen passes over
   the gold, and on a desktop the seal leans toward the pointer.
@@ -83,7 +85,7 @@ Only space shows behind the seal; the chapter pictures appear on the page itself
 ## On phones
 
 Below 1000 px wide, the reading table stays fixed behind the page and the vellum
-is a translucent sheet (`--vellum-opacity`, 0.66), so the turning seal shows
+is a translucent sheet (`--vellum-opacity`, 0.59), so the turning seal shows
 through the text as you scroll. The seal starts in the top window and glides to
 the centre as the leaf slides over it.
 

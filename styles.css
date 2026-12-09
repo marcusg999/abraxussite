@@ -572,7 +572,7 @@ html.tr-open{overflow:hidden}
    catches a passing sheen, and on a desk the seal leans toward the
    pointer. */
 .front__logo{margin:0 0 1.6rem;line-height:0;container-type:inline-size;width:100%}
-.lockup{--h:min(12.5rem,30cqi);--d:1.65s;display:flex;align-items:center;gap:calc(var(--h) * .1)}
+.lockup{--h:min(12.5rem,30cqi);--d:1.65s;display:flex;align-items:center;gap:calc(var(--h) * .07)}
 @supports not (width:1cqi){.lockup{--h:clamp(6rem,14vw,12.5rem)}}
 .lockup__emblem{flex:none;height:var(--h);aspect-ratio:385.2/479.9;perspective:700px}
 .lockup__float{display:block;height:100%;transform:rotateY(var(--tx,0deg)) rotateX(var(--ty,0deg));
@@ -607,6 +607,31 @@ html.tr-open{overflow:hidden}
 @keyframes fadeOn{to{opacity:1}}
 @keyframes emFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
 
+
+/* the opening mark at 125%. It may reach into the leaf's margins (on a desk
+   the emblem hangs a little into the left margin and the mark stops short of
+   the vertical rubric); where even that is too narrow, the emblem stands above
+   the wordmark rather than shrinking. It sits centred, with equal space, between
+   the caption above and the roles below. */
+.leaf.leaf--front > .front__logo{
+  --hang:0px; --reach:calc(var(--leaf-pad) - 1rem);
+  max-width:none;margin:var(--logo-gap) 0 calc(var(--logo-gap) - .45rem) calc(-1 * var(--hang));
+  width:calc(100% + var(--hang) + var(--reach));
+}
+@media (min-width:1241px){
+  .leaf.leaf--front > .front__logo{--hang:min(2.5rem, calc(var(--leaf-pad) - 1rem));--reach:max(0px, calc(var(--leaf-pad) - 4.4rem))}
+}
+.leaf--front{--logo-gap:clamp(2rem,4.5vh,3rem)}
+.leaf--front .front__orn{margin-bottom:0}
+.leaf--front .front__super{margin:1.6rem 0 0;line-height:1.2}
+.leaf--front .front__roles{margin-top:0}
+.front__logo .lockup{
+  --base:min(12.5rem, calc(.3 * min(38rem, 100cqi - var(--hang) - var(--reach))));
+  --h:calc(var(--base) * 1.25);
+}
+@container (max-width:44.8rem){
+  .front__logo .lockup{flex-direction:column;align-items:flex-start;gap:calc(var(--h) * .12)}
+}
 /* the colophon carries a smaller impression of the same mark */
 .colo__logo{margin:0 0 1.4rem;line-height:0;container-type:inline-size;width:100%}
 .lockup--small{--h:min(7rem,19cqi);--d:.15s}
@@ -637,7 +662,7 @@ html.tr-open{overflow:hidden}
       linear-gradient(180deg,rgba(120,84,40,.08),transparent 8%,transparent 92%,rgba(120,84,40,.10)),
       url('assets/vellum.webp');
     background-size:auto,1180px;background-blend-mode:multiply,normal;
-    opacity:var(--vellum-opacity,.66);
+    opacity:var(--vellum-opacity,.59);
   }
   .plate__apparatus{opacity:max(0, 1 - var(--m, 0) * 3)}
 }
