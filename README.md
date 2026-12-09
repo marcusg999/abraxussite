@@ -61,8 +61,8 @@ Brandon's mark is traced to vectors (`assets/logo/`), so it has no background an
 stays sharp at any size. It appears in two places:
 
 - **Opening page:** the full lockup at 125%, centred between the ornament above and
-  the roles line below. On narrower desks and phones the emblem stands above the
-  wordmark, so it never has to shrink. The oval ring is engraved round in one sweep,
+  the roles line below. Emblem and wordmark always stay side by side; on narrow
+  screens the mark is as large as fits on one line. The oval ring is engraved round in one sweep,
   the Greek inscription is rubricated letter by letter, the figure inks in, and
   ABRAXAS / PRODUCTIONS is set one letter at a time. At rest a sheen passes over
   the gold, and on a desktop the seal leans toward the pointer.

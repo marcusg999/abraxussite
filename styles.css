@@ -610,8 +610,8 @@ html.tr-open{overflow:hidden}
 
 /* the opening mark at 125%. It may reach into the leaf's margins (on a desk
    the emblem hangs a little into the left margin and the mark stops short of
-   the vertical rubric); where even that is too narrow, the emblem stands above
-   the wordmark rather than shrinking. It sits centred, with equal space, between
+   the vertical rubric). Emblem and wordmark always stay on one line; where 125%
+   won't fit, the mark is as large as the line allows. It sits centred, with equal space, between
    the caption above and the roles below. */
 .leaf.leaf--front > .front__logo{
   --hang:0px; --reach:calc(var(--leaf-pad) - 1rem);
@@ -627,10 +627,8 @@ html.tr-open{overflow:hidden}
 .leaf--front .front__roles{margin-top:0}
 .front__logo .lockup{
   --base:min(12.5rem, calc(.3 * min(38rem, 100cqi - var(--hang) - var(--reach))));
-  --h:calc(var(--base) * 1.25);
-}
-@container (max-width:44.8rem){
-  .front__logo .lockup{flex-direction:column;align-items:flex-start;gap:calc(var(--h) * .12)}
+  /* 125%, but never wider than one line: emblem + gap + wordmark = 3.15 × height */
+  --h:min(calc(var(--base) * 1.25), calc(100cqi / 3.15));
 }
 /* the colophon carries a smaller impression of the same mark */
 .colo__logo{margin:0 0 1.4rem;line-height:0;container-type:inline-size;width:100%}
